@@ -136,11 +136,11 @@ export default function About() {
               />
 
               <div className="relative overflow-hidden rounded-3xl border border-zinc-700/90 bg-zinc-900/90 p-3 shadow-2xl backdrop-blur-xl">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-zinc-950">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-zinc-950">
                   <img
                     src="/rakha.jpg"
                     alt="Rakha Dzaky Firdaus"
-                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   {/* Subtle inner gradient shade */}
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-60" />
