@@ -10,6 +10,8 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [filter, setFilter] = useState("all");
 
+  const hasAiProjects = projects.some((p) => p.tags.includes("Gemini AI"));
+
   const filteredProjects = projects.filter((p) => {
     if (filter === "ai") return p.tags.includes("Gemini AI");
     if (filter === "web") return p.tags.includes("Next.js") || p.tags.includes("JavaScript");
@@ -18,7 +20,7 @@ export default function Projects() {
 
   const filterTabs = [
     { id: "all", label: "Semua Proyek" },
-    { id: "ai", label: "AI Platform" },
+    ...(hasAiProjects ? [{ id: "ai", label: "AI Platform" }] : []),
     { id: "web", label: "Web App" },
   ];
 
@@ -52,32 +54,41 @@ export default function Projects() {
             Aplikasi web produksi yang telah saya kembangkan dan siap diakses langsung secara online.
           </p>
 
-          {/* Segmented Filter Control with Framer Motion Sliding Pill */}
-          <div className="mt-8 inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/80 p-1 backdrop-blur-md shadow-lg">
-            {filterTabs.map((tab) => {
-              const isActive = filter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setFilter(tab.id)}
-                  className="relative rounded-full px-5 py-2 text-xs font-semibold text-zinc-300 transition-colors hover:text-white"
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="filterTabPill"
-                      className="absolute inset-0 rounded-full bg-sky-600 shadow-sm shadow-sky-500/25"
-                      transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          {/* Segmented Filter Control with Framer Motion Sliding Pill (tampil jika lebih dari 1 proyek) */}
+          {projects.length > 1 && (
+            <div className="mt-8 inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/80 p-1 backdrop-blur-md shadow-lg">
+              {filterTabs.map((tab) => {
+                const isActive = filter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setFilter(tab.id)}
+                    className="relative rounded-full px-5 py-2 text-xs font-semibold text-zinc-300 transition-colors hover:text-white"
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="filterTabPill"
+                        className="absolute inset-0 rounded-full bg-sky-600 shadow-sm shadow-sky-500/25"
+                        transition={{ type: "spring", stiffness: 400, damping: 28 }}
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </motion.div>
 
         {/* Projects Grid with AnimatePresence */}
-        <motion.div layout className="grid gap-8 md:grid-cols-2">
+        <motion.div
+          layout
+          className={
+            filteredProjects.length === 1
+              ? "mx-auto max-w-2xl"
+              : "grid gap-8 md:grid-cols-2"
+          }
+        >
           <AnimatePresence>
             {filteredProjects.map((project) => (
               <motion.div

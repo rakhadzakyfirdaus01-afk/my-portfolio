@@ -27,15 +27,6 @@ export default function Experience() {
 
   const experience = [
     {
-      title: "DNA AI Platform",
-      role: "Lead Fullstack & AI Integrator",
-      badge: "AI Web Platform",
-      period: "2026",
-      description:
-        "Merancang dan mendeploy platform web AI Advertising interaktif dengan integrasi Google Gemini API, asisten percakapan cerdas dengan auto-fallback, dan sistem generator prompt terstruktur.",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Gemini AI", "Prisma"],
-    },
-    {
       title: "PT DNA Client Experience Survey",
       role: "Frontend Developer",
       badge: "Client Production",

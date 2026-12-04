@@ -9,13 +9,12 @@ export default function Folders() {
 
   const folders = [
     {
-      title: "Web & AI Platform",
-      count: "2 Proyek",
+      title: "Client Web Platform",
+      count: "1 Proyek",
       icon: Globe,
       color: "border-sky-500/30 text-sky-400 bg-sky-500/10",
-      description: "Platform berbasis Next.js 16, TypeScript, dan integrasi Google Gemini AI API.",
+      description: "Aplikasi web produksi interaktif berbasis arsitektur modern dan integrasi database cloud.",
       items: [
-        { name: "DNA AI Platform", desc: "AI Advertising System with Gemini fallback" },
         { name: "PT DNA Client Survey", desc: "Interactive 5-stage client review workflow" },
       ],
     },

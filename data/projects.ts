@@ -9,15 +9,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "dna-ai-platform",
-    title: "DNA AI Platform",
-    description:
-      "Platform AI Advertising mutakhir dengan asisten cerdas Gemini Auto-fallback, pengenal gambar, generator prompt, pembaca dokumen, dan multi-tema.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Gemini AI", "Prisma"],
-    image: "/dna-ai-preview.png",
-    liveUrl: "https://dna-ai-tools-one.vercel.app/",
-  },
-  {
     id: "dna-client-survey",
     title: "PT DNA Client Experience Survey",
     description:
