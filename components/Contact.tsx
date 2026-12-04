@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { MessageCircle, Mail, MapPin, Send } from "lucide-react";
-import { motion } from "framer-motion";
 
 function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -35,17 +34,13 @@ export default function Contact() {
   };
 
   return (
-    <section id="kontak" className="py-24 border-t border-zinc-800/80 bg-transparent">
+    <section
+      id="kontak"
+      className="relative z-10 scroll-mt-24 py-24 border-t border-zinc-800/80 bg-transparent"
+    >
       <div className="mx-auto max-w-6xl px-6">
-        
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
             GET IN TOUCH
           </span>
@@ -55,20 +50,17 @@ export default function Contact() {
           <p className="mt-2 text-sm text-zinc-400 max-w-lg mx-auto">
             Terbuka untuk diskusi proyek, kesempatan magang, atau kolaborasi pengembangan web.
           </p>
-        </motion.div>
+        </div>
 
         {/* 2 Cards Grid */}
         <div className="grid gap-8 lg:grid-cols-12 max-w-5xl mx-auto items-start">
-          
           {/* Kolom Kiri: Info & Kontak */}
           <div className="lg:col-span-5 space-y-4">
-            
-            <motion.a
-              whileHover={{ x: 6 }}
+            <a
               href="https://wa.me/6281228358630?text=Halo%20Rakha,%20saya%20melihat%20portofolio%20Anda."
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 transition-all hover:border-cyan-500/40 hover:bg-zinc-900 group"
+              className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5 transition-[transform,border-color,background-color] duration-200 hover:translate-x-1.5 hover:border-cyan-500/40 hover:bg-zinc-900 group"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400 group-hover:scale-105 transition-transform">
                 <MessageCircle size={22} />
@@ -79,12 +71,11 @@ export default function Contact() {
                   +62 812-2835-8630
                 </div>
               </div>
-            </motion.a>
+            </a>
 
-            <motion.a
-              whileHover={{ x: 6 }}
+            <a
               href="mailto:rakhadzakyfirdaus01@gmail.com"
-              className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 transition-all hover:border-sky-500/40 hover:bg-zinc-900 group"
+              className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5 transition-[transform,border-color,background-color] duration-200 hover:translate-x-1.5 hover:border-sky-500/40 hover:bg-zinc-900 group"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 group-hover:scale-105 transition-transform">
                 <Mail size={22} />
@@ -95,14 +86,13 @@ export default function Contact() {
                   rakhadzakyfirdaus01@gmail.com
                 </div>
               </div>
-            </motion.a>
+            </a>
 
-            <motion.a
-              whileHover={{ x: 6 }}
+            <a
               href="https://github.com/rakhadzakyfirdaus01-afk"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 transition-all hover:border-zinc-700 hover:bg-zinc-900 group"
+              className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5 transition-[transform,border-color,background-color] duration-200 hover:translate-x-1.5 hover:border-zinc-700 hover:bg-zinc-900 group"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-zinc-300 group-hover:scale-105 transition-transform">
                 <GithubIcon className="h-5 w-5" />
@@ -113,16 +103,15 @@ export default function Contact() {
                   rakhadzakyfirdaus01-afk
                 </div>
               </div>
-            </motion.a>
+            </a>
 
-            <motion.a
-              whileHover={{ x: 6 }}
+            <a
               href="https://www.instagram.com/d_fr_rak"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 transition-all hover:border-pink-500/40 hover:bg-zinc-900 group"
+              className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5 transition-[transform,border-color,background-color] duration-200 hover:translate-x-1.5 hover:border-pink-500/40 hover:bg-zinc-900 group"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pink-500/10 text-pink-400 group-hover:scale-105 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 group-hover:text-white transition-all duration-300">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pink-500/10 text-pink-400 group-hover:scale-105 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 group-hover:text-white transition-[transform,background-color,color] duration-300">
                 <InstagramIcon className="h-5 w-5" />
               </div>
               <div>
@@ -131,9 +120,9 @@ export default function Contact() {
                   @d_fr_rak
                 </div>
               </div>
-            </motion.a>
+            </a>
 
-            <div className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
+            <div className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400">
                 <MapPin size={22} />
               </div>
@@ -144,15 +133,12 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-
           </div>
 
           {/* Kolom Kanan: Form WhatsApp */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 sm:p-8">
-              <h3 className="text-lg font-bold text-white">
-                Kirim Pesan Cepat
-              </h3>
+            <div className="rounded-3xl border border-zinc-800 bg-zinc-900/80 p-6 sm:p-8">
+              <h3 className="text-lg font-bold text-white">Kirim Pesan Cepat</h3>
               <p className="mt-1 text-xs text-zinc-400">
                 Pesan akan langsung diarahkan ke chat WhatsApp saya secara otomatis.
               </p>
@@ -186,21 +172,17 @@ export default function Contact() {
                   />
                 </div>
 
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-6 py-3.5 text-xs font-semibold text-white shadow-lg shadow-sky-600/25 transition-all hover:bg-sky-500"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-6 py-3.5 text-xs font-semibold text-white shadow-lg shadow-sky-600/25 transition-[transform,background-color] duration-200 hover:scale-[1.01] active:scale-[0.98] hover:bg-sky-500"
                 >
                   <Send size={14} />
                   <span>Kirim Pesan ke WhatsApp</span>
-                </motion.button>
+                </button>
               </form>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

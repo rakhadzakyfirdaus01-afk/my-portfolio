@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Globe, Layout, Database, FolderOpen } from "lucide-react";
-import { motion } from "framer-motion";
+import { Globe, Layout, Database } from "lucide-react";
 
 export default function Folders() {
   const [hoveredFolder, setHoveredFolder] = useState<number | null>(null);
@@ -26,7 +25,7 @@ export default function Folders() {
       description: "Arsitektur antarmuka modern yang cepat, interaktif, responsif, dan elegan.",
       items: [
         { name: "Next.js 16 & React 19", desc: "Server components & client hydration" },
-        { name: "Tailwind CSS & Motion", desc: "Clean typography & spring physics animation" },
+        { name: "Tailwind CSS & Motion", desc: "Clean typography & crisp UI animation" },
       ],
     },
     {
@@ -46,15 +45,8 @@ export default function Folders() {
   return (
     <section className="py-24 border-t border-zinc-800/80 bg-transparent">
       <div className="mx-auto max-w-6xl px-6">
-        
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">
             SHOWCASE VAULT
           </span>
@@ -64,35 +56,30 @@ export default function Folders() {
           <p className="mt-2 text-xs sm:text-sm text-zinc-400">
             Arahkan kursor ke folder untuk melihat dokumen dan stack di dalamnya.
           </p>
-        </motion.div>
+        </div>
 
-        {/* 3 Folders Grid with Tactile Spring Fan-Out Physics */}
+        {/* 3 Folders Grid */}
         <div className="grid gap-8 md:grid-cols-3">
           {folders.map((folder, idx) => {
             const Icon = folder.icon;
             const isHovered = hoveredFolder === idx;
             return (
-              <motion.div
+              <div
                 key={folder.title}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
                 onMouseEnter={() => setHoveredFolder(idx)}
                 onMouseLeave={() => setHoveredFolder(null)}
-                whileHover={{ y: -8 }}
-                className="group relative cursor-pointer rounded-3xl border border-zinc-800 bg-zinc-900/60 p-6 flex flex-col justify-between transition-all duration-300 hover:border-sky-500/50 hover:bg-zinc-900 hover:shadow-2xl hover:shadow-sky-500/10"
+                className="group relative cursor-pointer rounded-3xl border border-zinc-800 bg-zinc-900/75 p-6 flex flex-col justify-between transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-1.5 hover:border-sky-500/50 hover:bg-zinc-900 hover:shadow-2xl hover:shadow-sky-500/10"
               >
                 <div>
                   {/* Folder Tab Header */}
                   <div className="flex items-center justify-between">
-                    <motion.div
-                      animate={{ scale: isHovered ? 1.1 : 1, rotate: isHovered ? -5 : 0 }}
-                      transition={{ type: "spring", stiffness: 350, damping: 20 }}
-                      className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${folder.color} shadow-sm`}
+                    <div
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${folder.color} shadow-sm transition-transform duration-200 ${
+                        isHovered ? "scale-110 -rotate-3" : ""
+                      }`}
                     >
                       <Icon size={22} />
-                    </motion.div>
+                    </div>
                     <span className="rounded-full border border-zinc-700 bg-zinc-800/80 px-3 py-1 text-[11px] font-mono text-zinc-300 group-hover:border-sky-500/30 group-hover:text-sky-400 transition-colors">
                       {folder.count}
                     </span>
@@ -106,22 +93,18 @@ export default function Folders() {
                   </p>
                 </div>
 
-                {/* Tactile Stack Cards that Fan Out upward on Hover */}
+                {/* Tactile Stack Cards */}
                 <div className="mt-8 space-y-2.5 pt-4 border-t border-zinc-800/80">
                   {folder.items.map((item, i) => (
-                    <motion.div
+                    <div
                       key={i}
-                      animate={
-                        isHovered
-                          ? {
-                              y: -(i + 1) * 4,
-                              rotate: i % 2 === 0 ? -1.5 : 1.5,
-                              borderColor: "rgba(56, 189, 248, 0.4)",
-                            }
-                          : { y: 0, rotate: 0, borderColor: "rgba(39, 39, 42, 1)" }
-                      }
-                      transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                      className="rounded-xl border bg-zinc-950/80 p-3 shadow-md transition-colors"
+                      style={{
+                        transform: isHovered
+                          ? `translateY(${-(i + 1) * 3}px) rotate(${i % 2 === 0 ? -1 : 1}deg)`
+                          : "translateY(0px) rotate(0deg)",
+                        borderColor: isHovered ? "rgba(56, 189, 248, 0.4)" : "rgba(39, 39, 42, 1)",
+                      }}
+                      className="rounded-xl border bg-zinc-950/80 p-3 shadow-md transition-[transform,border-color] duration-200"
                     >
                       <div className="text-xs font-semibold text-zinc-200 flex items-center justify-between">
                         <span>{item.name}</span>
@@ -130,15 +113,13 @@ export default function Folders() {
                       <div className="text-[11px] text-zinc-400 truncate mt-1">
                         {item.desc}
                       </div>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
-
-              </motion.div>
+              </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );

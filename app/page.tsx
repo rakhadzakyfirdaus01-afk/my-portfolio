@@ -13,7 +13,7 @@ import Clouds from "@/components/Clouds";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0c234a] via-[#08172c] to-[#021120] text-zinc-100 selection:bg-sky-600 selection:text-white">
+    <div className="relative min-h-screen bg-gradient-to-b from-[#0c234a] via-[#08172c] to-[#021120] text-zinc-100 selection:bg-sky-600 selection:text-white">
       {/* ☁️ AWAN LEMBUT MELAYANG DI LANGIT (Aesthetic Drifting Clouds) */}
       <Clouds />
 
@@ -24,7 +24,7 @@ export default function Home() {
       <Navbar />
 
       {/* Main Content Flow */}
-      <main>
+      <main className="relative z-10">
         {/* Bagian Atas: Angkasa & Daratan */}
         <Hero />
         <About />

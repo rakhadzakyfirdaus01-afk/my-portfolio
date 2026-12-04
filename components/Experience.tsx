@@ -1,7 +1,4 @@
-"use client";
-
 import { GraduationCap, Briefcase } from "lucide-react";
-import { motion } from "framer-motion";
 
 export default function Experience() {
   const education = [
@@ -38,17 +35,13 @@ export default function Experience() {
   ];
 
   return (
-    <section id="pendidikan" className="relative py-24 border-t border-zinc-800/80 bg-transparent">
+    <section
+      id="pendidikan"
+      className="relative scroll-mt-24 py-24 border-t border-zinc-800/80 bg-transparent"
+    >
       <div className="relative mx-auto max-w-6xl px-6">
-        
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">
             TIMELINE & BACKGROUND
           </span>
@@ -58,11 +51,10 @@ export default function Experience() {
           <p className="mt-2 text-sm text-zinc-400 max-w-xl mx-auto">
             Jejak akademik dan rekam jejak pengembangan perangkat lunak yang telah saya jalani.
           </p>
-        </motion.div>
+        </div>
 
         {/* 2-Column Grid: Left Education - Right Experience */}
         <div className="grid gap-12 lg:grid-cols-2">
-          
           {/* Kolom Kiri: Pendidikan */}
           <div>
             <div className="flex items-center gap-2.5 mb-8">
@@ -74,22 +66,12 @@ export default function Experience() {
 
             <div className="relative border-l border-zinc-800 ml-4 pl-6 space-y-8">
               {education.map((edu, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="relative group"
-                >
+                <div key={idx} className="relative group">
                   <div className="absolute -left-[31px] top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-zinc-900 border-2 border-sky-500 text-[10px] font-bold text-sky-400">
                     {idx + 1}
                   </div>
 
-                  <motion.div
-                    whileHover={{ y: -4 }}
-                    className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5 transition-all hover:border-zinc-700 hover:shadow-lg"
-                  >
+                  <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/70 p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-zinc-700 hover:shadow-lg">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="rounded-full bg-sky-600/10 border border-sky-500/20 px-3 py-0.5 text-xs font-semibold text-sky-400">
                         {edu.period}
@@ -115,8 +97,8 @@ export default function Experience() {
                         </span>
                       ))}
                     </div>
-                  </motion.div>
-                </motion.div>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -132,22 +114,12 @@ export default function Experience() {
 
             <div className="relative border-l border-zinc-800 ml-4 pl-6 space-y-6">
               {experience.map((exp, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="relative group"
-                >
+                <div key={idx} className="relative group">
                   <div className="absolute -left-[31px] top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-zinc-900 border-2 border-cyan-500 text-[10px] font-bold text-cyan-400">
                     {idx + 1}
                   </div>
 
-                  <motion.div
-                    whileHover={{ y: -4 }}
-                    className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5 transition-all hover:border-zinc-700 hover:shadow-lg"
-                  >
+                  <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/70 p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-zinc-700 hover:shadow-lg">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="rounded-full bg-cyan-600/10 border border-cyan-500/20 px-2.5 py-0.5 text-xs font-semibold text-cyan-400">
                         {exp.badge}
@@ -173,14 +145,12 @@ export default function Experience() {
                         </span>
                       ))}
                     </div>
-                  </motion.div>
-                </motion.div>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

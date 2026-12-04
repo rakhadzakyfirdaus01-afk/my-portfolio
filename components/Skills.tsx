@@ -1,7 +1,4 @@
-"use client";
-
 import { Code2, Server, Wrench } from "lucide-react";
-import { motion } from "framer-motion";
 
 export default function Skills() {
   const skillGroups = [
@@ -26,17 +23,13 @@ export default function Skills() {
   ];
 
   return (
-    <section id="keahlian" className="py-24 border-t border-zinc-800/80 bg-transparent">
+    <section
+      id="keahlian"
+      className="relative z-10 scroll-mt-24 py-24 border-t border-zinc-800/80 bg-transparent"
+    >
       <div className="mx-auto max-w-6xl px-6">
-        
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
-        >
+        <div className="text-center mb-14">
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
             TECHNICAL CAPABILITIES
           </span>
@@ -46,21 +39,16 @@ export default function Skills() {
           <p className="mt-2 text-sm text-zinc-400 max-w-xl mx-auto">
             Kumpulan bahasa pemrograman, framework, dan peralatan yang biasa saya gunakan dalam membangun produk digital.
           </p>
-        </motion.div>
+        </div>
 
-        {/* 3 Columns with Framer Motion */}
+        {/* 3 Columns */}
         <div className="grid gap-8 md:grid-cols-3">
-          {skillGroups.map((group, idx) => {
+          {skillGroups.map((group) => {
             const Icon = group.icon;
             return (
-              <motion.div
+              <div
                 key={group.category}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -6 }}
-                className="flex flex-col justify-between rounded-3xl border border-zinc-800/90 bg-zinc-900/60 p-6 transition-colors hover:border-zinc-700 hover:bg-zinc-900/80"
+                className="flex flex-col justify-between rounded-3xl border border-zinc-800/90 bg-zinc-900/75 p-6 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-1.5 hover:border-zinc-700 hover:bg-zinc-900/90"
               >
                 <div>
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-600/10 border border-cyan-500/20 text-cyan-400">
@@ -86,11 +74,10 @@ export default function Skills() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );

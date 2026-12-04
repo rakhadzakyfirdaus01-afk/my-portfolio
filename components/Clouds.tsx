@@ -1,40 +1,32 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 /**
  * Awan Kumulus Estetik (Aesthetic Drifting Clouds)
  * Didesain khusus untuk tema Langit & Samudra:
- * - Awan putih kebiruan lembut dengan bentuk kumulus alami
- * - Terlihat jelas dan anggun melayang di langit (Hero & About)
- * - Lapisan multi-kedalaman (foreground, midground, background)
+ * - Menggunakan animasi CSS GPU transform (translate3d) murni tanpa membebani main thread
+ * - Bebas filter Gaussian blur berat sehingga scrolling tetap mulus 60/120 FPS
  */
 export default function Clouds() {
   return (
-    <div className="absolute top-0 left-0 right-0 h-[120vh] pointer-events-none z-10 overflow-hidden">
-      
-      {/* 1. SAPUAN CAHAYA LANGIT / ATMOSPHERIC CELESTIAL GLOW (Desktop Only untuk efisiensi GPU mobile) */}
-      <div className="hidden sm:block absolute top-0 left-1/4 w-[600px] h-[350px] bg-sky-400/10 blur-[130px] rounded-full" />
-      <div className="hidden sm:block absolute top-20 right-1/4 w-[500px] h-[300px] bg-blue-500/10 blur-[120px] rounded-full" />
+    <div className="absolute top-0 left-0 right-0 h-[120vh] pointer-events-none z-0 overflow-hidden">
+      {/* 1. SAPUAN CAHAYA LANGIT / ATMOSPHERIC CELESTIAL GLOW (Static Radial Gradient - Zero Blur Cost) */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 40% at 30% 12%, rgba(56,189,248,0.12), transparent 70%), radial-gradient(ellipse 55% 35% at 75% 18%, rgba(59,130,246,0.10), transparent 70%)",
+        }}
+      />
 
-      {/* 2. AWAN KUMULUS UTAMA (Mobile & Desktop - Ringan tanpa blur berat di mobile) */}
-      <motion.div
-        className="absolute top-8 left-[-15%] w-[420px] sm:w-[720px] opacity-45 transform-gpu"
-        animate={{
-          x: ["0vw", "125vw"],
-        }}
-        transition={{
-          duration: 65,
-          repeat: Infinity,
-          ease: "linear",
-        }}
+      {/* 2. AWAN KUMULUS UTAMA (Kiri Atas melayang ke Kanan) */}
+      <div
+        className="anim-cloud-ltr absolute top-8 left-[-20%] w-[380px] sm:w-[680px] opacity-40"
+        style={{ animationDuration: "65s" }}
       >
-        <svg viewBox="0 0 460 170" className="w-full h-auto overflow-visible sm:filter sm:blur-[1px]">
+        <svg viewBox="0 0 460 170" className="w-full h-auto">
           <defs>
             <linearGradient id="cloudMainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
-              <stop offset="35%" stopColor="#e0f2fe" stopOpacity="0.75" />
-              <stop offset="75%" stopColor="#7dd3fc" stopOpacity="0.35" />
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.85" />
+              <stop offset="35%" stopColor="#e0f2fe" stopOpacity="0.6" />
+              <stop offset="75%" stopColor="#7dd3fc" stopOpacity="0.25" />
               <stop offset="100%" stopColor="#0284c7" stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -43,27 +35,19 @@ export default function Clouds() {
             fill="url(#cloudMainGrad1)"
           />
         </svg>
-      </motion.div>
+      </div>
 
       {/* 3. AWAN SEDANG 2 (Desktop Only - Strato-Kumulus) */}
-      <motion.div
-        className="hidden sm:block absolute top-44 left-[-22%] w-[620px] opacity-40 transform-gpu"
-        animate={{
-          x: ["0vw", "130vw"],
-        }}
-        transition={{
-          duration: 80,
-          delay: 12,
-          repeat: Infinity,
-          ease: "linear",
-        }}
+      <div
+        className="hidden sm:block anim-cloud-ltr absolute top-44 left-[-25%] w-[600px] opacity-35"
+        style={{ animationDuration: "82s", animationDelay: "-22s" }}
       >
-        <svg viewBox="0 0 420 140" className="w-full h-auto overflow-visible filter blur-[1.5px]">
+        <svg viewBox="0 0 420 140" className="w-full h-auto">
           <defs>
             <linearGradient id="cloudMainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#f8fafc" stopOpacity="0.85" />
-              <stop offset="40%" stopColor="#bae6fd" stopOpacity="0.65" />
-              <stop offset="85%" stopColor="#38bdf8" stopOpacity="0.25" />
+              <stop offset="0%" stopColor="#f8fafc" stopOpacity="0.75" />
+              <stop offset="45%" stopColor="#bae6fd" stopOpacity="0.5" />
+              <stop offset="85%" stopColor="#38bdf8" stopOpacity="0.18" />
               <stop offset="100%" stopColor="#0369a1" stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -72,26 +56,18 @@ export default function Clouds() {
             fill="url(#cloudMainGrad2)"
           />
         </svg>
-      </motion.div>
+      </div>
 
       {/* 4. AWAN 3 (Desktop Only - Kanan ke Kiri) */}
-      <motion.div
-        className="hidden sm:block absolute top-28 right-[-18%] w-[540px] opacity-35 transform-gpu"
-        animate={{
-          x: ["0vw", "-125vw"],
-        }}
-        transition={{
-          duration: 90,
-          delay: 4,
-          repeat: Infinity,
-          ease: "linear",
-        }}
+      <div
+        className="hidden sm:block anim-cloud-rtl absolute top-28 right-[-22%] w-[520px] opacity-30"
+        style={{ animationDuration: "90s", animationDelay: "-12s" }}
       >
-        <svg viewBox="0 0 380 130" className="w-full h-auto overflow-visible filter blur-[2px]">
+        <svg viewBox="0 0 380 130" className="w-full h-auto">
           <defs>
             <linearGradient id="cloudMainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.8" />
-              <stop offset="45%" stopColor="#bae6fd" stopOpacity="0.55" />
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.7" />
+              <stop offset="50%" stopColor="#bae6fd" stopOpacity="0.45" />
               <stop offset="100%" stopColor="#0284c7" stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -100,37 +76,9 @@ export default function Clouds() {
             fill="url(#cloudMainGrad3)"
           />
         </svg>
-      </motion.div>
+      </div>
 
-      {/* 5. AWAN WISPY HALUS (Desktop Only) */}
-      <motion.div
-        className="hidden sm:block absolute top-[280px] left-[-10%] w-[480px] opacity-30 transform-gpu"
-        animate={{
-          x: ["0vw", "120vw"],
-        }}
-        transition={{
-          duration: 72,
-          delay: 24,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-      >
-        <svg viewBox="0 0 320 100" className="w-full h-auto overflow-visible filter blur-[2.5px]">
-          <defs>
-            <linearGradient id="cloudMainGrad4" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#e0f2fe" stopOpacity="0.7" />
-              <stop offset="60%" stopColor="#7dd3fc" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="#0369a1" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M 30 80 C 15 80, 4 70, 4 58 C 4 45, 16 38, 28 41 C 40 24, 65 15, 90 25 C 110 10, 142 10, 160 25 C 180 15, 212 18, 228 35 C 248 35, 275 45, 275 60 C 275 75, 258 80, 238 80 Z"
-            fill="url(#cloudMainGrad4)"
-          />
-        </svg>
-      </motion.div>
-
-      {/* 6. GRADASI KABUT LANGIT HORIZON */}
+      {/* 5. GRADASI KABUT LANGIT HORIZON */}
       <div className="absolute top-0 left-0 right-0 h-[480px] bg-gradient-to-b from-sky-400/10 via-sky-500/5 to-transparent pointer-events-none" />
     </div>
   );

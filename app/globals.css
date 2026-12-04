@@ -17,7 +17,7 @@ html {
   color-scheme: dark;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px), (pointer: coarse) {
   html {
     scroll-behavior: auto;
   }
@@ -52,4 +52,161 @@ body {
                     radial-gradient(rgba(113, 113, 122, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
   background-position: 0 0, 16px 16px;
+}
+
+/* =========================================================
+   GPU-Composited Ambient Animations (Zero Main-Thread Jank)
+   ========================================================= */
+
+@keyframes cloud-drift-ltr {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(135vw, 0, 0); }
+}
+
+@keyframes cloud-drift-rtl {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-135vw, 0, 0); }
+}
+
+@keyframes swallow-flap {
+  0%, 100% { transform: scaleY(1); }
+  25%, 75% { transform: scaleY(0.18); }
+  50% { transform: scaleY(-0.8); }
+}
+
+@keyframes swallow-fly-ltr {
+  0% { transform: translate3d(-10vw, 0, 0); }
+  25% { transform: translate3d(24vw, -18px, 0); }
+  50% { transform: translate3d(58vw, 12px, 0); }
+  75% { transform: translate3d(88vw, -12px, 0); }
+  100% { transform: translate3d(118vw, 6px, 0); }
+}
+
+@keyframes swallow-fly-rtl {
+  0% { transform: translate3d(112vw, 0, 0); }
+  25% { transform: translate3d(80vw, 16px, 0); }
+  50% { transform: translate3d(48vw, -14px, 0); }
+  75% { transform: translate3d(18vw, 12px, 0); }
+  100% { transform: translate3d(-14vw, -6px, 0); }
+}
+
+@keyframes branch-sway {
+  0%, 100% { transform: rotate(-0.4deg); }
+  50% { transform: rotate(0.4deg); }
+}
+
+@keyframes perched-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -1.5px, 0); }
+}
+
+@keyframes fish-tail {
+  0%, 100% { transform: rotate(-13deg); }
+  50% { transform: rotate(13deg); }
+}
+
+@keyframes fish-swim-ltr {
+  0% { transform: translate3d(-14vw, 0, 0); }
+  25% { transform: translate3d(24vw, 14px, 0); }
+  50% { transform: translate3d(58vw, -10px, 0); }
+  75% { transform: translate3d(88vw, 12px, 0); }
+  100% { transform: translate3d(118vw, 0, 0); }
+}
+
+@keyframes fish-swim-rtl {
+  0% { transform: translate3d(114vw, 0, 0); }
+  25% { transform: translate3d(80vw, -12px, 0); }
+  50% { transform: translate3d(48vw, 12px, 0); }
+  75% { transform: translate3d(18vw, -10px, 0); }
+  100% { transform: translate3d(-16vw, 0, 0); }
+}
+
+@keyframes manta-wing {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.88); }
+}
+
+@keyframes bubble-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 0.65; }
+  85% { opacity: 0.55; }
+  100% { transform: translate3d(8px, -1100px, 0); opacity: 0; }
+}
+
+.anim-cloud-ltr {
+  animation: cloud-drift-ltr 70s linear infinite;
+  will-change: transform;
+}
+
+.anim-cloud-rtl {
+  animation: cloud-drift-rtl 90s linear infinite;
+  will-change: transform;
+}
+
+.anim-swallow-flap {
+  transform-origin: 45px 27px;
+  animation: swallow-flap var(--flap-duration, 0.52s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-swallow-ltr {
+  animation: swallow-fly-ltr var(--fly-duration, 22s) linear infinite;
+  will-change: transform;
+}
+
+.anim-swallow-rtl {
+  animation: swallow-fly-rtl var(--fly-duration, 25s) linear infinite;
+  will-change: transform;
+}
+
+.anim-branch-sway {
+  transform-origin: top right;
+  animation: branch-sway 9s ease-in-out infinite;
+}
+
+.anim-perched-bob {
+  animation: perched-bob 4.5s ease-in-out infinite;
+}
+
+.anim-fish-tail {
+  transform-origin: 14px 14px;
+  animation: fish-tail var(--swim-duration, 0.8s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-fish-ltr {
+  animation: fish-swim-ltr var(--fish-duration, 26s) linear infinite;
+  will-change: transform;
+}
+
+.anim-fish-rtl {
+  animation: fish-swim-rtl var(--fish-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.anim-manta-wing {
+  transform-origin: 35px 22px;
+  animation: manta-wing 3.2s ease-in-out infinite;
+}
+
+.anim-bubble-rise {
+  animation: bubble-rise var(--bubble-duration, 16s) linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-cloud-ltr,
+  .anim-cloud-rtl,
+  .anim-swallow-flap,
+  .anim-swallow-ltr,
+  .anim-swallow-rtl,
+  .anim-branch-sway,
+  .anim-perched-bob,
+  .anim-fish-tail,
+  .anim-fish-ltr,
+  .anim-fish-rtl,
+  .anim-manta-wing,
+  .anim-bubble-rise {
+    animation: none !important;
+  }
 }

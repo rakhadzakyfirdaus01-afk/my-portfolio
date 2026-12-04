@@ -21,7 +21,7 @@ function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-sky-950/40 bg-transparent py-12 text-zinc-400 text-xs">
+    <footer className="relative z-10 border-t border-sky-950/40 bg-transparent py-12 text-zinc-400 text-xs">
       <div className="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
         
         {/* Left copyright */}
