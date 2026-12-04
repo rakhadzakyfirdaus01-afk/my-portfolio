@@ -1,4 +1,4 @@
-import { MessageCircle, ArrowRight, Code2, Cpu, Database, Download } from "lucide-react";
+import { MessageCircle, ArrowRight, Code2, Database, Download } from "lucide-react";
 import Link from "next/link";
 
 export default function About() {
@@ -108,18 +108,6 @@ export default function About() {
                 <div>
                   <h4 className="text-sm font-bold text-white">Frontend Architecture</h4>
                   <p className="text-xs text-zinc-400 mt-0.5">Next.js 16, React 19, TypeScript, & Tailwind</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4 transition-[transform,border-color,background-color] duration-200 hover:translate-x-1.5 hover:border-blue-500/50 hover:bg-zinc-900">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-blue-400 border border-blue-500/20">
-                  <Cpu size={20} />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-white">AI Model Integration</h4>
-                  <p className="text-xs text-zinc-400 mt-0.5">Google Gemini AI API, Chatbot & Prompts</p>
                 </div>
               </div>
             </div>

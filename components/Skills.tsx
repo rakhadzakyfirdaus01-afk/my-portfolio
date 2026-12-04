@@ -1,6 +1,28 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Code2, Server, Wrench } from "lucide-react";
 
 export default function Skills() {
+  const [eatenCount, setEatenCount] = useState(0);
+
+  useEffect(() => {
+    const onAte = (ev: Event) => {
+      const customEv = ev as CustomEvent<{ count?: number }>;
+      if (typeof customEv.detail?.count === "number") {
+        setEatenCount(customEv.detail.count);
+      }
+    };
+    window.addEventListener("megalodon-ate", onAte);
+    return () => window.removeEventListener("megalodon-ate", onAte);
+  }, []);
+
+  const feedMegalodon = (text?: string, clientX?: number, clientY?: number) => {
+    window.dispatchEvent(
+      new CustomEvent("megalodon-feed", { detail: { text, clientX, clientY } })
+    );
+  };
+
   const skillGroups = [
     {
       category: "Frontend Architecture",
@@ -39,6 +61,21 @@ export default function Skills() {
           <p className="mt-2 text-sm text-zinc-400 max-w-xl mx-auto">
             Kumpulan bahasa pemrograman, framework, dan peralatan yang biasa saya gunakan dalam membangun produk digital.
           </p>
+
+          {/* Tombol Interaktif Megalodon */}
+          <div className="mt-5 flex justify-center">
+            <button
+              type="button"
+              onClick={(e) => feedMegalodon(undefined, e.clientX, e.clientY)}
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-[#041529]/90 px-4 py-1.5 text-xs font-medium text-cyan-300 shadow-md transition-[transform,border-color,background-color] duration-200 hover:scale-[1.04] active:scale-[0.96] hover:border-cyan-400 hover:bg-[#07203d]"
+              title="Klik tombol atau klik area laut untuk memberi makan huruf kecil ke Megalodon"
+            >
+              <span>🦈 Beri Makan Megalodon</span>
+              <span className="rounded-full bg-cyan-500/20 px-2 py-0.5 font-mono text-[11px] text-cyan-200">
+                {eatenCount}
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* 3 Columns */}
@@ -66,12 +103,16 @@ export default function Skills() {
 
                 <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-zinc-800/80">
                   {group.skills.map((skill) => (
-                    <span
+                    <button
+                      type="button"
                       key={skill}
-                      className="rounded-full border border-zinc-700/80 bg-zinc-800/80 px-3 py-1 text-xs font-medium text-zinc-200 transition-colors hover:border-cyan-500/50 hover:text-cyan-300"
+                      onClick={(e) => feedMegalodon(skill, e.clientX, e.clientY)}
+                      onMouseEnter={(e) => feedMegalodon(skill, e.clientX, e.clientY)}
+                      className="rounded-full border border-zinc-700/80 bg-zinc-800/80 px-3 py-1 text-xs font-medium text-zinc-200 transition-colors hover:border-cyan-500/50 hover:text-cyan-300 cursor-pointer"
+                      title={`Lempar huruf dari "${skill}" untuk Megalodon`}
                     >
                       {skill}
-                    </span>
+                    </button>
                   ))}
                 </div>
               </div>

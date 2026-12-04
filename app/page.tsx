@@ -9,6 +9,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FlyingBirds from "@/components/FlyingBirds";
 import OceanAtmosphere from "@/components/OceanAtmosphere";
+import Megalodon from "@/components/Megalodon";
 import Clouds from "@/components/Clouds";
 
 export default function Home() {
@@ -32,9 +33,10 @@ export default function Home() {
         <Folders />
         <Projects />
 
-        {/* 🌊 ALAM SAMUDRA (THE DEEP OCEAN): Kawanan ikan berenang, gelembung mikro, & cahaya bawah laut */}
+        {/* 🌊 ALAM SAMUDRA (THE DEEP OCEAN): Kawanan ikan berenang, Megalodon interaktif, gelembung mikro, & cahaya bawah laut */}
         <div className="relative">
           <OceanAtmosphere />
+          <Megalodon />
           <Skills />
           <Contact />
         </div>

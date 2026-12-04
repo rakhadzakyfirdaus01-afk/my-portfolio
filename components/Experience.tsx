@@ -11,15 +11,6 @@ export default function Experience() {
         "Fokus pembelajaran pada arsitektur web modern, pemrograman berorientasi objek, basis data relasional (SQL), serta implementasi algoritma dan pengujian perangkat lunak.",
       tags: ["Web Programming", "Next.js", "TypeScript", "Database Systems"],
     },
-    {
-      institution: "SMP Hang Tuah 5 Candi",
-      period: "2021 – 2024",
-      degree: "Sekolah Menengah Pertama (SMP)",
-      badgeType: "Junior High School",
-      description:
-        "Menempuh pendidikan menengah pertama umum dan mulai aktif mengeksplorasi minat dasar pada bidang komputer dan teknologi informasi.",
-      tags: ["Pendidikan Menengah Pertama", "Dasar Komputer", "Akademik"],
-    },
   ];
 
   const experience = [

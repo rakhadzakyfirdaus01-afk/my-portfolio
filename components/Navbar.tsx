@@ -15,11 +15,16 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [activeTab, setActiveTab] = useState("tentang");
   const activeTabRef = useRef("tentang");
+  const clickLockUntilRef = useRef(0);
 
   useEffect(() => {
     let ticking = false;
 
     const updateActiveSection = () => {
+      if (performance.now() < clickLockUntilRef.current) {
+        return;
+      }
+
       // Jika sudah mendekati bagian paling bawah halaman, selalu aktifkan Kontak
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
         if (activeTabRef.current !== "kontak") {
@@ -30,7 +35,7 @@ export default function Navbar() {
       }
 
       // Gunakan getBoundingClientRect agar akurat meski section berada di dalam wrapper relative
-      const triggerY = 150;
+      const triggerY = 160;
       let currentSection = "tentang";
 
       for (const link of NAV_LINKS) {
@@ -58,12 +63,24 @@ export default function Navbar() {
       }
     };
 
+    const cancelClickLock = () => {
+      clickLockUntilRef.current = 0;
+    };
+
     updateActiveSection();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("wheel", cancelClickLock, { passive: true });
+    window.addEventListener("touchstart", cancelClickLock, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", cancelClickLock);
+      window.removeEventListener("touchstart", cancelClickLock);
+    };
   }, []);
 
   const handleNavClick = (id: string) => {
+    clickLockUntilRef.current = performance.now() + 1500;
     activeTabRef.current = id;
     setActiveTab(id);
   };
