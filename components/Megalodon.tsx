@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 
 const LOWERCASE_POOL = "abcdefghijklmnopqrstuvwxyz".split("");
-const MAX_SNACKS = 10;
+const MAX_SNACKS = 9;
 const MAX_EXITS = 10;
 const MAX_CHOMPS = 4;
+const MAX_WAKE = 8;
 
 interface SnackLetter {
   active: boolean;
@@ -13,6 +14,7 @@ interface SnackLetter {
   x: number;
   y: number;
   vx: number;
+  vy: number;
   phase: number;
   el: HTMLSpanElement | null;
 }
@@ -39,23 +41,45 @@ interface ChompBurst {
   el: HTMLSpanElement | null;
 }
 
+interface WakeBubble {
+  active: boolean;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  life: number;
+  maxLife: number;
+  el: HTMLSpanElement | null;
+}
+
 interface DigestingItem {
   char: string;
   timer: number;
 }
 
+function normalizeAngle(rad: number): number {
+  let a = rad;
+  while (a > Math.PI) a -= Math.PI * 2;
+  while (a < -Math.PI) a += Math.PI * 2;
+  return a;
+}
+
 /**
- * Interactive Deep-Sea Megalodon
- * - Berenang mulus di zona samudra (#keahlian & #kontak) dengan DOM ref rAF (tanpa blocking click/scroll)
- * - Mengejar, membuka rahang, dan memakan huruf-huruf kecil melayang
- * - Huruf yang tertelan dicerna lalu keluar lagi dari bagian bawah ekor bersama gelembung
- * - Berhenti otomatis via IntersectionObserver saat pengguna berada di atas halaman
+ * Realistic Interactive Deep-Sea Megalodon
+ * - Fisika renang berbasis sudut haluan (heading) & radius belok alami (tidak pernah jalan mundur/melayang miring)
+ * - Tubuh 3-segmen (kepala/badan depan, batang belakang, ekor sabit heterocercal) melengkung mengikuti belokan & kayuhan ekor
+ * - Rolling bank halus saat berbalik arah kiri/kanan sehingga sirip punggung selalu menghadap ke atas
+ * - Membuka rahang saat mendekati huruf kecil, menggigit (*chomp!*), mencerna, lalu mengeluarkannya dari bagian bawah ekor
  */
 export default function Megalodon() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sharkRef = useRef<HTMLDivElement | null>(null);
-  const jawRef = useRef<SVGGElement | null>(null);
+  const headRef = useRef<SVGGElement | null>(null);
+  const rearRef = useRef<SVGGElement | null>(null);
   const tailRef = useRef<SVGGElement | null>(null);
+  const jawRef = useRef<SVGGElement | null>(null);
+  const pecFinRef = useRef<SVGPathElement | null>(null);
 
   const eatenTotalRef = useRef(0);
 
@@ -66,6 +90,7 @@ export default function Megalodon() {
       x: 0,
       y: 0,
       vx: 0,
+      vy: 0,
       phase: 0,
       el: null,
     }))
@@ -82,7 +107,7 @@ export default function Megalodon() {
       rot: 0,
       vRot: 0,
       life: 0,
-      maxLife: 1.6,
+      maxLife: 1.7,
       el: null,
     }))
   );
@@ -97,18 +122,37 @@ export default function Megalodon() {
     }))
   );
 
+  const wakeRef = useRef<WakeBubble[]>(
+    Array.from({ length: MAX_WAKE }, () => ({
+      active: false,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      size: 4,
+      life: 0,
+      maxLife: 0.9,
+      el: null,
+    }))
+  );
+
   const queueRef = useRef<DigestingItem[]>([]);
+
   const sharkStateRef = useRef({
-    x: 200,
+    x: 220,
     y: 120,
-    vx: 115,
-    vy: 0,
-    dir: 1 as 1 | -1,
+    heading: 0.08, // radian, 0 = menghadap kanan
+    speed: 115,
+    angularVel: 0,
+    facingSign: 1 as 1 | -1, // hysteresis kiri/kanan agar tidak terjepit pipih saat menukik vertikal
+    bankScaleY: 1, // +1 saat menghadap kanan, smoothly interpolates ke -1 saat menghadap kiri
+    swimPhase: 0,
     jawAngle: 0,
     chompSnap: 0,
     boostTimer: 0,
-    wanderTargetX: 520,
-    wanderTargetY: 200,
+    wakeTimer: 0,
+    wanderTargetX: 600,
+    wanderTargetY: 180,
     wanderTimer: 0,
   });
 
@@ -119,11 +163,46 @@ export default function Megalodon() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) return;
 
-    const spawnSnack = (charInput?: string, targetX?: number, targetY?: number) => {
+    const spawnWake = (x: number, y: number, vx: number, vy: number) => {
+      const slot = wakeRef.current.find((w) => !w.active);
+      if (!slot || !slot.el) return;
+      slot.active = true;
+      slot.x = x + (Math.random() - 0.5) * 8;
+      slot.y = y + (Math.random() - 0.5) * 8;
+      slot.vx = vx + (Math.random() - 0.5) * 14;
+      slot.vy = vy - 10 - Math.random() * 14;
+      slot.size = 3 + Math.random() * 3.5;
+      slot.maxLife = 0.7 + Math.random() * 0.45;
+      slot.life = slot.maxLife;
+      slot.el.style.width = `${slot.size}px`;
+      slot.el.style.height = `${slot.size}px`;
+      slot.el.style.opacity = "0.6";
+    };
+
+    const spawnSnack = (
+      charInput?: string,
+      targetX?: number,
+      targetY?: number,
+      force = false
+    ) => {
       const width = container.clientWidth || 800;
       const height = container.clientHeight || 900;
 
-      const slot = snacksRef.current.find((s) => !s.active);
+      let slot = snacksRef.current.find((s) => !s.active);
+      if (!slot && force) {
+        // Daur ulang huruf yang paling jauh dari hiu agar klik pengguna selalu langsung memunculkan huruf baru
+        const shark = sharkStateRef.current;
+        let farthest: SnackLetter | undefined;
+        let maxD = -1;
+        for (const s of snacksRef.current) {
+          const d = Math.hypot(s.x - shark.x, s.y - shark.y);
+          if (d > maxD) {
+            maxD = d;
+            farthest = s;
+          }
+        }
+        slot = farthest;
+      }
       if (!slot) return;
 
       const rawChar = (charInput || LOWERCASE_POOL[Math.floor(Math.random() * LOWERCASE_POOL.length)])
@@ -131,20 +210,36 @@ export default function Megalodon() {
         .replace(/[^a-z]/g, "");
       const char = rawChar[0] || LOWERCASE_POOL[Math.floor(Math.random() * LOWERCASE_POOL.length)];
 
-      // Sebarkan huruf di koridor terbuka laut agar terlihat jelas saat dimakan
-      const corridorPick = Math.random();
-      const defaultY =
-        corridorPick < 0.38
-          ? 45 + Math.random() * 85
-          : corridorPick < 0.72
-            ? height * 0.42 + Math.random() * 110
-            : Math.max(80, height - 150) + Math.random() * 80;
+      // Cari posisi yang cukup berjarak dari huruf lain agar hiu berenang dengan lintasan melengkung lebar & alami
+      let chosenX = targetX;
+      let chosenY = targetY;
+
+      if (chosenX === undefined || chosenY === undefined) {
+        for (let attempt = 0; attempt < 6; attempt++) {
+          const corridorPick = Math.random();
+          const candX = 75 + Math.random() * Math.max(140, width - 150);
+          const candY =
+            corridorPick < 0.38
+              ? 55 + Math.random() * 85
+              : corridorPick < 0.74
+                ? height * 0.42 + Math.random() * 110
+                : Math.max(95, height - 155) + Math.random() * 75;
+
+          const tooClose = snacksRef.current.some(
+            (s) => s.active && Math.hypot(s.x - candX, s.y - candY) < 70
+          );
+          chosenX = candX;
+          chosenY = Math.min(height - 65, candY);
+          if (!tooClose) break;
+        }
+      }
 
       slot.active = true;
       slot.char = char;
-      slot.x = targetX ?? 50 + Math.random() * Math.max(120, width - 100);
-      slot.y = targetY ?? Math.min(height - 50, defaultY);
-      slot.vx = (Math.random() - 0.5) * 18;
+      slot.x = Math.max(45, Math.min(width - 45, chosenX ?? width * 0.5));
+      slot.y = Math.max(45, Math.min(height - 55, chosenY ?? 120));
+      slot.vx = (Math.random() - 0.5) * 14;
+      slot.vy = (Math.random() - 0.5) * 6;
       slot.phase = Math.random() * Math.PI * 2;
 
       if (slot.el) {
@@ -153,8 +248,8 @@ export default function Megalodon() {
       }
     };
 
-    // Seed awal huruf kecil di samudra
-    for (let i = 0; i < 6; i++) {
+    // Seed awal 5 huruf kecil dengan jarak alami
+    for (let i = 0; i < 5; i++) {
       spawnSnack();
     }
 
@@ -168,11 +263,11 @@ export default function Megalodon() {
       const rect = container.getBoundingClientRect();
       const baseX =
         customEv.detail?.clientX !== undefined
-          ? Math.max(40, Math.min(container.clientWidth - 40, customEv.detail.clientX - rect.left))
+          ? Math.max(55, Math.min(container.clientWidth - 55, customEv.detail.clientX - rect.left))
           : undefined;
       const baseY =
         customEv.detail?.clientY !== undefined
-          ? Math.max(40, Math.min(container.clientHeight - 60, customEv.detail.clientY - rect.top))
+          ? Math.max(55, Math.min(container.clientHeight - 70, customEv.detail.clientY - rect.top))
           : undefined;
 
       const text = (customEv.detail?.text || "").toLowerCase().replace(/[^a-z]/g, "");
@@ -180,21 +275,24 @@ export default function Megalodon() {
         const count = Math.min(3, text.length);
         for (let i = 0; i < count; i++) {
           const ch = text[Math.floor(Math.random() * text.length)];
-          const ox = baseX !== undefined ? baseX + (Math.random() - 0.5) * 80 : undefined;
-          const oy = baseY !== undefined ? baseY + (Math.random() - 0.5) * 50 : undefined;
-          spawnSnack(ch, ox, oy);
+          const angle = (i / count) * Math.PI * 2 + Math.random() * 0.6;
+          const dist = 40 + Math.random() * 45;
+          const ox = baseX !== undefined ? baseX + Math.cos(angle) * dist : undefined;
+          const oy = baseY !== undefined ? baseY + Math.sin(angle) * dist : undefined;
+          spawnSnack(ch, ox, oy, true);
         }
       } else {
         for (let i = 0; i < 3; i++) {
-          const ox = baseX !== undefined ? baseX + (Math.random() - 0.5) * 65 : undefined;
-          const oy = baseY !== undefined ? baseY + (Math.random() - 0.5) * 45 : undefined;
-          spawnSnack(undefined, ox, oy);
+          const angle = (i / 3) * Math.PI * 2 + Math.random() * 0.5;
+          const dist = 45 + Math.random() * 40;
+          const ox = baseX !== undefined ? baseX + Math.cos(angle) * dist : undefined;
+          const oy = baseY !== undefined ? baseY + Math.sin(angle) * dist : undefined;
+          spawnSnack(undefined, ox, oy, true);
         }
       }
       sharkStateRef.current.boostTimer = 1.6;
     };
 
-    // Klik di area kosong lautan untuk langsung menjatuhkan huruf kecil
     const parentEl = container.parentElement;
     const handleOceanClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -205,8 +303,8 @@ export default function Megalodon() {
       const y = e.clientY - rect.top;
       if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
 
-      spawnSnack(undefined, x, y);
-      spawnSnack(undefined, Math.min(rect.width - 30, x + 26), Math.max(30, y - 16));
+      spawnSnack(undefined, x, y, true);
+      spawnSnack(undefined, Math.min(rect.width - 45, x + 46), Math.max(45, y - 22), true);
       sharkStateRef.current.boostTimer = 1.5;
     };
 
@@ -231,32 +329,39 @@ export default function Megalodon() {
         return;
       }
 
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const dt = Math.min(0.04, (now - lastTime) / 1000);
       lastTime = now;
 
       const width = container.clientWidth || 800;
       const height = container.clientHeight || 900;
       const shark = sharkStateRef.current;
 
-      // Auto-spawn huruf kecil baru secara berkala
+      // Auto-spawn huruf kecil berkala
       autoSpawnTimer += dt;
       const activeSnacksCount = snacksRef.current.filter((s) => s.active).length;
-      if (autoSpawnTimer > 1.6 && activeSnacksCount < 6) {
+      if (autoSpawnTimer > 1.8 && activeSnacksCount < 5) {
         autoSpawnTimer = 0;
         spawnSnack();
       }
 
-      // Cari huruf kecil terdekat
+      // Pilih target terbaik dengan penalti untuk mangsa yang berada tepat di samping/bawah perut (radius belok)
+      // sehingga hiu selalu memilih target di depan atau memutar lebar dengan anggun tanpa mondar-mandir
       let targetSnack: SnackLetter | null = null;
-      let minDist = Infinity;
-      const mouthX = shark.x + shark.dir * 66;
-      const mouthY = shark.y + 4;
+      let bestScore = Infinity;
 
       for (const s of snacksRef.current) {
         if (!s.active) continue;
-        const d = Math.hypot(s.x - mouthX, s.y - mouthY);
-        if (d < minDist) {
-          minDist = d;
+        const dx = s.x - shark.x;
+        const dy = s.y - shark.y;
+        const dist = Math.hypot(dx, dy);
+        const angleToSnack = Math.atan2(dy, dx);
+        const angleDiff = Math.abs(normalizeAngle(angleToSnack - shark.heading));
+
+        // Jika terlalu dekat di samping (<65px) dan sudutnya tajam (>70°), beri penalti agar hiu melingkar mulus
+        const turnPenalty = dist < 85 && angleDiff > 1.1 ? 180 : angleDiff * 55;
+        const score = dist + turnPenalty;
+        if (score < bestScore) {
+          bestScore = score;
           targetSnack = s;
         }
       }
@@ -268,124 +373,204 @@ export default function Megalodon() {
         desiredY = targetSnack.y;
       } else {
         shark.wanderTimer -= dt;
-        if (shark.wanderTimer <= 0) {
-          shark.wanderTimer = 3.0;
-          shark.wanderTargetX = 110 + Math.random() * Math.max(150, width - 220);
-          shark.wanderTargetY = 80 + Math.random() * Math.max(180, height - 180);
+        const distWander = Math.hypot(shark.wanderTargetX - shark.x, shark.wanderTargetY - shark.y);
+        if (shark.wanderTimer <= 0 || distWander < 90) {
+          shark.wanderTimer = 4.0;
+          shark.wanderTargetX = 130 + Math.random() * Math.max(160, width - 260);
+          shark.wanderTargetY = 95 + Math.random() * Math.max(180, height - 210);
         }
       }
 
-      const dxTarget = desiredX - mouthX;
-      const dyTarget = desiredY - mouthY;
-      const distTarget = Math.hypot(dxTarget, dyTarget) || 1;
+      // Hindari dinding tepi secara lembut (soft wall steering) agar hiu berbelok melengkung sebelum menabrak batas
+      const marginX = Math.min(125, width * 0.16);
+      const marginY = 85;
+      let steerX = desiredX - shark.x;
+      let steerY = desiredY - shark.y;
+      const steerMag = Math.hypot(steerX, steerY) || 1;
+      steerX /= steerMag;
+      steerY /= steerMag;
 
-      const maxSpeed = shark.boostTimer > 0 ? 255 : targetSnack ? 185 : 110;
+      if (shark.x < marginX) steerX += ((marginX - shark.x) / marginX) * 2.2;
+      if (shark.x > width - marginX) steerX -= ((shark.x - (width - marginX)) / marginX) * 2.2;
+      if (shark.y < marginY) steerY += ((marginY - shark.y) / marginY) * 2.2;
+      if (shark.y > height - marginY) steerY -= ((shark.y - (height - marginY)) / marginY) * 2.2;
+
+      const targetHeading = Math.atan2(steerY, steerX);
+      const headingError = normalizeAngle(targetHeading - shark.heading);
+      const distToTarget = targetSnack
+        ? Math.hypot(targetSnack.x - shark.x, targetSnack.y - shark.y)
+        : 999;
+
+      // Laju belok realistis: makin lincah saat mengejar target dekat agar tidak pernah mengorbit berputar-putar
+      const maxTurnRate =
+        distToTarget < 130 ? 3.25 : shark.boostTimer > 0 ? 2.75 : targetSnack ? 2.35 : 1.45;
+      const desiredAngVel = Math.max(-maxTurnRate, Math.min(maxTurnRate, headingError * 3.0));
+      shark.angularVel += (desiredAngVel - shark.angularVel) * Math.min(1, dt * 7.5);
+      shark.heading = normalizeAngle(shark.heading + shark.angularVel * dt);
+
+      // Kecepatan berenang dinamis: melambat halus saat belok tajam agar radius belok rapat, meluncur cepat saat lurus
+      const alignment = Math.max(0, Math.cos(headingError));
+      const baseSpeed = shark.boostTimer > 0 ? 225 : targetSnack ? 170 : 102;
+      const minTurnFactor = distToTarget < 130 ? 0.36 : 0.56;
+      const targetSpeed = baseSpeed * (minTurnFactor + (1 - minTurnFactor) * alignment);
+      shark.speed += (targetSpeed - shark.speed) * Math.min(1, dt * 4.5);
       if (shark.boostTimer > 0) shark.boostTimer -= dt;
 
-      const steerVx = (dxTarget / distTarget) * maxSpeed;
-      const steerVy = (dyTarget / distTarget) * maxSpeed;
-      shark.vx += (steerVx - shark.vx) * Math.min(1, dt * 3.3);
-      shark.vy += (steerVy - shark.vy) * Math.min(1, dt * 3.3);
+      const newFwdX = Math.cos(shark.heading);
+      const newFwdY = Math.sin(shark.heading);
+      shark.x += newFwdX * shark.speed * dt;
+      shark.y += newFwdY * shark.speed * dt;
 
-      shark.x += shark.vx * dt;
-      shark.y += shark.vy * dt;
+      // Clamp lembut di batas layar
+      shark.x = Math.max(50, Math.min(width - 50, shark.x));
+      shark.y = Math.max(45, Math.min(height - 55, shark.y));
 
-      shark.x = Math.max(65, Math.min(width - 65, shark.x));
-      shark.y = Math.max(50, Math.min(height - 65, shark.y));
+      // Hysteresis roll-bank kiri <-> kanan: hanya membalik saat arah horizontal jelas melewati threshold
+      // sehingga hiu tetap proporsional (tidak pernah terlihat pipih) saat menukik vertikal
+      if (newFwdX > 0.22) shark.facingSign = 1;
+      else if (newFwdX < -0.22) shark.facingSign = -1;
 
-      if (Math.abs(shark.vx) > 12) {
-        shark.dir = shark.vx >= 0 ? 1 : -1;
+      const targetFlip = shark.facingSign;
+      shark.bankScaleY += (targetFlip - shark.bankScaleY) * Math.min(1, dt * 14);
+      const renderScaleY =
+        Math.abs(shark.bankScaleY) < 0.42
+          ? (shark.bankScaleY >= 0 ? 0.42 : -0.42)
+          : shark.bankScaleY;
+
+      // Frekuensi kayuhan ekor dinamis selaras dengan kecepatan renang
+      const beatFreq = 4.2 + (shark.speed / 170) * 5.8 + Math.abs(shark.angularVel) * 1.4;
+      shark.swimPhase += dt * beatFreq;
+
+      // Hitung ulang posisi mulut dan pangkal ekor dunia
+      const finalBellyX = -newFwdY * targetFlip;
+      const finalBellyY = newFwdX * targetFlip;
+      const updatedMouthX = shark.x + newFwdX * 68 + finalBellyX * 4;
+      const updatedMouthY = shark.y + newFwdY * 68 + finalBellyY * 4;
+      const tailTipX = shark.x - newFwdX * 76;
+      const tailTipY = shark.y - newFwdY * 76;
+
+      // Gelembung jejak halus dari kibasan ekor saat berakselerasi atau berbelok tajam
+      shark.wakeTimer += dt;
+      const wakeInterval = shark.speed > 155 || Math.abs(shark.angularVel) > 1.2 ? 0.14 : 0.36;
+      if (shark.wakeTimer >= wakeInterval) {
+        shark.wakeTimer = 0;
+        spawnWake(tailTipX, tailTipY, -newFwdX * 18, -newFwdY * 18);
       }
 
-      const updatedMouthX = shark.x + shark.dir * 66;
-      const updatedMouthY = shark.y + 4;
+      // Cek jarak mulut ke SEMUA huruf aktif untuk gigitan realistis
+      let closestMouthDist = Infinity;
+      let eatenSnack: SnackLetter | null = null;
+      for (const s of snacksRef.current) {
+        if (!s.active) continue;
+        const dEat = Math.hypot(s.x - updatedMouthX, s.y - updatedMouthY);
+        if (dEat < closestMouthDist) closestMouthDist = dEat;
+        if (dEat < 36 && !eatenSnack) {
+          eatenSnack = s;
+        }
+      }
+
       let targetJaw = 0;
+      if (closestMouthDist < 120) {
+        // Buka rahang makin lebar saat moncong mendekati huruf
+        targetJaw = Math.min(26, ((120 - closestMouthDist) / 92) * 26);
+      }
 
-      if (targetSnack) {
-        const dEat = Math.hypot(targetSnack.x - updatedMouthX, targetSnack.y - updatedMouthY);
-        if (dEat < 115) {
-          targetJaw = Math.min(28, ((115 - dEat) / 90) * 28);
+      if (eatenSnack) {
+        const eatenChar = eatenSnack.char;
+        eatenSnack.active = false;
+        if (eatenSnack.el) eatenSnack.el.style.opacity = "0";
+
+        shark.chompSnap = 0.22;
+        eatenTotalRef.current += 1;
+        window.dispatchEvent(
+          new CustomEvent("megalodon-ate", { detail: { count: eatenTotalRef.current } })
+        );
+
+        // Dicerna selama ~1.0 detik lalu keluar dari bagian bawah ekor
+        queueRef.current.push({ char: eatenChar, timer: 1.0 });
+
+        const burst = chompsRef.current.find((c) => !c.active);
+        if (burst) {
+          burst.active = true;
+          burst.x = updatedMouthX;
+          burst.y = updatedMouthY - 14;
+          burst.life = 0.48;
+          if (burst.el) burst.el.style.opacity = "1";
         }
-        if (dEat < 28) {
-          const eatenChar = targetSnack.char;
-          targetSnack.active = false;
-          if (targetSnack.el) {
-            targetSnack.el.style.opacity = "0";
-          }
 
-          shark.chompSnap = 0.24;
-          eatenTotalRef.current += 1;
-          window.dispatchEvent(
-            new CustomEvent("megalodon-ate", { detail: { count: eatenTotalRef.current } })
-          );
-
-          // Dicerna lalu keluar dari bagian bawah ekor (~0.9 detik)
-          queueRef.current.push({ char: eatenChar, timer: 0.9 });
-
-          const burst = chompsRef.current.find((c) => !c.active);
-          if (burst) {
-            burst.active = true;
-            burst.x = updatedMouthX;
-            burst.y = updatedMouthY - 12;
-            burst.life = 0.45;
-            if (burst.el) {
-              burst.el.style.opacity = "1";
-            }
-          }
-        }
+        // Sedikit gelembung air saat mulut mengatup
+        spawnWake(updatedMouthX, updatedMouthY, newFwdX * 10, -14);
       }
 
       if (shark.chompSnap > 0) {
         shark.chompSnap -= dt;
-        shark.jawAngle = 0;
+        shark.jawAngle += (0 - shark.jawAngle) * Math.min(1, dt * 28);
       } else {
-        shark.jawAngle += (targetJaw - shark.jawAngle) * Math.min(1, dt * 14);
+        shark.jawAngle += (targetJaw - shark.jawAngle) * Math.min(1, dt * 11);
       }
 
-      const pitchDeg = Math.max(-18, Math.min(18, (shark.vy / 200) * 16)) * shark.dir;
-      const tailWag = Math.sin(now * 0.008) * 11;
+      // Undulasi 3-segmen alami + kelengkungan tubuh mengikuti belokan (turnBend)
+      const turnBendLocal = Math.max(-13, Math.min(13, -shark.angularVel * targetFlip * 5.2));
+      const headSway = Math.sin(shark.swimPhase) * 2.2;
+      const rearSway = Math.sin(shark.swimPhase - 0.95) * 7.5 + turnBendLocal;
+      const tailSway = Math.sin(shark.swimPhase - 1.95) * 14.5 + turnBendLocal * 0.7;
+      const pecTilt = Math.sin(shark.swimPhase - 0.5) * 3.5 + turnBendLocal * 0.3;
 
+      const headingDeg = (shark.heading * 180) / Math.PI;
       if (sharkRef.current) {
-        sharkRef.current.style.transform = `translate3d(${shark.x - 85}px, ${shark.y - 40}px, 0) scaleX(${shark.dir}) rotate(${pitchDeg}deg)`;
+        sharkRef.current.style.transform = `translate3d(${shark.x - 95}px, ${shark.y - 44}px, 0) rotate(${headingDeg}deg) scaleY(${renderScaleY})`;
+      }
+      if (headRef.current) {
+        headRef.current.style.transform = `rotate(${headSway}deg)`;
+      }
+      if (rearRef.current) {
+        rearRef.current.style.transform = `rotate(${rearSway}deg)`;
+      }
+      if (tailRef.current) {
+        tailRef.current.style.transform = `rotate(${tailSway}deg)`;
       }
       if (jawRef.current) {
         jawRef.current.style.transform = `rotate(${shark.jawAngle}deg)`;
       }
-      if (tailRef.current) {
-        tailRef.current.style.transform = `rotate(${tailWag}deg)`;
+      if (pecFinRef.current) {
+        pecFinRef.current.style.transform = `rotate(${pecTilt}deg)`;
       }
 
+      // Update posisi huruf kecil melayang lembut di arus laut
       for (const s of snacksRef.current) {
         if (!s.active || !s.el) continue;
-        s.phase += dt * 2.4;
+        s.phase += dt * 2.1;
         s.x += s.vx * dt;
-        if (s.x < 28 || s.x > width - 28) s.vx *= -1;
-        const bobY = Math.sin(s.phase) * 5;
+        s.y += s.vy * dt;
+        if (s.x < 34 || s.x > width - 34) s.vx *= -1;
+        if (s.y < 38 || s.y > height - 48) s.vy *= -1;
+        const bobY = Math.sin(s.phase) * 4.5;
         s.el.style.transform = `translate3d(${s.x - 12}px, ${s.y + bobY - 12}px, 0)`;
       }
 
-      // Keluar kembali dari bagian bawah ekor Megalodon
+      // Keluarkan huruf yang sudah dicerna tepat dari bagian bawah ekor Megalodon
       for (let i = queueRef.current.length - 1; i >= 0; i--) {
         queueRef.current[i].timer -= dt;
         if (queueRef.current[i].timer <= 0) {
           const digested = queueRef.current.splice(i, 1)[0];
           const exitSlot = exitsRef.current.find((e) => !e.active);
           if (exitSlot) {
-            const tailBottomX = shark.x - shark.dir * 42;
-            const tailBottomY = shark.y + 18;
+            const tailBottomX = shark.x - newFwdX * 42 + finalBellyX * 16;
+            const tailBottomY = shark.y - newFwdY * 42 + finalBellyY * 16;
             exitSlot.active = true;
             exitSlot.char = digested.char;
             exitSlot.x = tailBottomX;
             exitSlot.y = tailBottomY;
-            exitSlot.vx = -shark.dir * (28 + Math.random() * 20);
-            exitSlot.vy = 32 + Math.random() * 22;
+            exitSlot.vx = -newFwdX * (26 + Math.random() * 18) + (Math.random() - 0.5) * 12;
+            exitSlot.vy = 28 + Math.random() * 20;
             exitSlot.rot = (Math.random() - 0.5) * 40;
-            exitSlot.vRot = (Math.random() - 0.5) * 180;
+            exitSlot.vRot = (Math.random() - 0.5) * 165;
             exitSlot.life = exitSlot.maxLife;
             if (exitSlot.el) {
               exitSlot.el.textContent = `${digested.char}°`;
               exitSlot.el.style.opacity = "0.95";
             }
+            spawnWake(tailBottomX, tailBottomY, -newFwdX * 12, 8);
           }
         }
       }
@@ -400,9 +585,10 @@ export default function Megalodon() {
         }
         e.x += e.vx * dt;
         e.y += e.vy * dt;
-        e.vy += 12 * dt;
+        e.vx *= 0.985;
+        e.vy += 10 * dt;
         e.rot += e.vRot * dt;
-        const fade = Math.min(1, e.life / 0.6);
+        const fade = Math.min(1, e.life / 0.65);
         const scale = 0.72 + (e.life / e.maxLife) * 0.25;
         e.el.style.opacity = String(fade);
         e.el.style.transform = `translate3d(${e.x}px, ${e.y}px, 0) rotate(${e.rot}deg) scale(${scale})`;
@@ -416,9 +602,23 @@ export default function Megalodon() {
           c.el.style.opacity = "0";
           continue;
         }
-        c.y -= 28 * dt;
-        c.el.style.opacity = String(c.life / 0.45);
-        c.el.style.transform = `translate3d(${c.x - 16}px, ${c.y}px, 0)`;
+        c.y -= 26 * dt;
+        c.el.style.opacity = String(c.life / 0.48);
+        c.el.style.transform = `translate3d(${c.x - 18}px, ${c.y}px, 0)`;
+      }
+
+      for (const w of wakeRef.current) {
+        if (!w.active || !w.el) continue;
+        w.life -= dt;
+        if (w.life <= 0) {
+          w.active = false;
+          w.el.style.opacity = "0";
+          continue;
+        }
+        w.x += w.vx * dt;
+        w.y += w.vy * dt;
+        w.el.style.opacity = String((w.life / w.maxLife) * 0.55);
+        w.el.style.transform = `translate3d(${w.x}px, ${w.y}px, 0)`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -450,6 +650,18 @@ export default function Megalodon() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-20 overflow-hidden select-none"
     >
+      {/* Gelembung Jejak Renang Ekor */}
+      {Array.from({ length: MAX_WAKE }).map((_, i) => (
+        <span
+          key={`wake-${i}`}
+          ref={(el) => {
+            wakeRef.current[i].el = el;
+          }}
+          style={{ opacity: 0 }}
+          className="absolute top-0 left-0 rounded-full border border-sky-300/45 bg-cyan-300/15 will-change-transform"
+        />
+      ))}
+
       {/* Pool Huruf Kecil Melayang */}
       {Array.from({ length: MAX_SNACKS }).map((_, i) => (
         <span
@@ -488,121 +700,173 @@ export default function Megalodon() {
         </span>
       ))}
 
-      {/* MEGALODON RAKSASA */}
+      {/* MEGALODON 3-SEGMEN LENTUR & REALISTIS */}
       <div
         ref={sharkRef}
-        className="absolute top-0 left-0 w-[170px] h-[80px] opacity-90 will-change-transform"
+        className="absolute top-0 left-0 w-[190px] h-[88px] opacity-95 will-change-transform"
       >
-        <svg viewBox="0 0 180 80" className="w-full h-full overflow-visible">
+        <svg viewBox="0 0 190 88" className="w-full h-full overflow-visible">
           <defs>
-            <linearGradient id="megaBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#1e3a5f" />
-              <stop offset="55%" stopColor="#0f2542" />
-              <stop offset="100%" stopColor="#071426" />
+            {/* Shading punggung hiu laut dalam (countershading realistis) */}
+            <linearGradient id="megaDorsalGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stopColor="#334e6f" />
+              <stop offset="45%" stopColor="#172c48" />
+              <stop offset="100%" stopColor="#0a1628" />
             </linearGradient>
-            <linearGradient id="megaBellyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#334155" />
-              <stop offset="100%" stopColor="#0f172a" />
+            {/* Shading perut hiu lebih terang lembut (countershading alami) */}
+            <linearGradient id="megaBellyReal" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#475569" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#1e293b" stopOpacity="0.95" />
+            </linearGradient>
+            {/* Rongga mulut bagian dalam */}
+            <linearGradient id="megaMouthInner" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#1a0b14" />
+              <stop offset="100%" stopColor="#4c1122" />
             </linearGradient>
           </defs>
 
-          {/* Ekor Sabit Raksasa Megalodon */}
-          <g ref={tailRef} style={{ transformOrigin: "38px 38px" }}>
+          {/* SEGMEN 2 & 3: BATANG BELAKANG + EKOR SABIT HETEROCERCAL (MELENGKUNG SAAT BERBELOK & BERENANG) */}
+          <g ref={rearRef} style={{ transformOrigin: "86px 42px" }}>
+            {/* Segmen 3: Ekor Sabit Raksasa (Lobe atas lebih panjang seperti hiu asli) */}
+            <g ref={tailRef} style={{ transformOrigin: "44px 41px" }}>
+              <path
+                d="M 46 37 C 32 28, 18 14, 6 6 C 14 21, 20 32, 22 41 C 19 49, 14 58, 12 69 C 24 61, 35 52, 46 45 Z"
+                fill="url(#megaDorsalGrad)"
+                stroke="#38bdf8"
+                strokeWidth="0.65"
+                strokeOpacity="0.45"
+              />
+            </g>
+
+            {/* Sirip Punggung Kedua (Kecil di belakang) */}
             <path
-              d="M 40 36 L 6 12 C 16 26, 20 33, 18 39 C 20 45, 16 53, 10 64 L 40 44 Z"
-              fill="url(#megaBodyGrad)"
+              d="M 55 34 C 58 29, 63 26, 66 26 C 65 30, 66 33, 68 35 Z"
+              fill="url(#megaDorsalGrad)"
               stroke="#38bdf8"
-              strokeWidth="0.9"
-              strokeOpacity="0.65"
+              strokeWidth="0.5"
+              strokeOpacity="0.4"
+            />
+
+            {/* Sirip Dubur (Bagian Bawah Pangkal Ekor — tempat keluarnya huruf) */}
+            <path
+              d="M 54 47 C 52 52, 49 56, 47 57 C 54 55, 59 51, 63 48 Z"
+              fill="url(#megaDorsalGrad)"
+              stroke="#38bdf8"
+              strokeWidth="0.5"
+              strokeOpacity="0.4"
+            />
+
+            {/* Sirip Perut (Pelvic Fin) */}
+            <path
+              d="M 74 50 C 71 57, 68 62, 66 64 C 74 61, 80 56, 85 51 Z"
+              fill="url(#megaDorsalGrad)"
+              stroke="#38bdf8"
+              strokeWidth="0.5"
+              strokeOpacity="0.4"
+            />
+
+            {/* Batang Belakang (Caudal Peduncle) dengan overlap mulus ke badan depan */}
+            <path
+              d="M 42 38 C 56 32, 74 27, 94 25 L 94 54 C 74 52, 56 48, 42 44 Z"
+              fill="url(#megaDorsalGrad)"
+              stroke="#38bdf8"
+              strokeWidth="0.55"
+              strokeOpacity="0.35"
+            />
+            <path
+              d="M 44 43 C 58 47, 74 51, 94 53 L 94 46 C 75 46, 58 44, 44 41 Z"
+              fill="url(#megaBellyReal)"
             />
           </g>
 
-          {/* Sirip Punggung Tinggi & Sirip Kecil */}
-          <path
-            d="M 78 24 C 82 10, 92 3, 98 2 C 98 13, 102 20, 108 24 Z"
-            fill="url(#megaBodyGrad)"
-            stroke="#38bdf8"
-            strokeWidth="0.9"
-            strokeOpacity="0.7"
-          />
-          <path
-            d="M 44 33 L 49 26 L 54 33 Z"
-            fill="url(#megaBodyGrad)"
-            stroke="#38bdf8"
-            strokeWidth="0.7"
-            strokeOpacity="0.55"
-          />
-
-          {/* Sirip Dubur (Bagian Bawah Pangkal Ekor) */}
-          <path
-            d="M 46 46 L 42 54 L 53 47 Z"
-            fill="url(#megaBodyGrad)"
-            stroke="#38bdf8"
-            strokeWidth="0.7"
-            strokeOpacity="0.55"
-          />
-
-          {/* Badan Atas & Kepala Moncong Tajam */}
-          <path
-            d="M 38 38 C 56 22, 92 18, 128 24 C 148 27, 166 32, 174 37 C 164 41, 146 41, 134 40 L 130 46 L 40 46 Z"
-            fill="url(#megaBodyGrad)"
-            stroke="#38bdf8"
-            strokeWidth="1"
-            strokeOpacity="0.8"
-          />
-
-          {/* Gigi Rahang Atas */}
-          <path
-            d="M 140 40 L 143 44 L 146 40 L 149 44 L 152 40 L 155 44 L 158 40 L 161 43 L 164 39"
-            fill="#e0f2fe"
-            stroke="#7dd3fc"
-            strokeWidth="0.4"
-          />
-
-          {/* Rahang Bawah Artikulasi (Membuka saat mengejar huruf) */}
-          <g ref={jawRef} style={{ transformOrigin: "132px 42px" }}>
+          {/* SEGMEN 1: KEPALA, BADAN DEPAN, SIRIP PUNGGUNG UTAMA, RAHANG & SIRIP DADA */}
+          <g ref={headRef} style={{ transformOrigin: "105px 42px" }}>
+            {/* Sirip Punggung Utama Melengkung Tajam */}
             <path
-              d="M 130 43 C 144 42, 160 41, 168 42 C 162 49, 146 52, 130 50 Z"
-              fill="url(#megaBellyGrad)"
+              d="M 84 26 C 89 12, 99 3, 107 2 C 106 12, 109 20, 118 25 Z"
+              fill="url(#megaDorsalGrad)"
               stroke="#38bdf8"
-              strokeWidth="0.85"
-              strokeOpacity="0.75"
+              strokeWidth="0.7"
+              strokeOpacity="0.5"
             />
+
+            {/* Rongga Mulut Dalam (Terlihat saat rahang bawah membuka) */}
             <path
-              d="M 139 43 L 142 39 L 145 43 L 148 39 L 151 43 L 154 39 L 157 42 L 160 39 L 163 42"
-              fill="#e0f2fe"
+              d="M 136 42 C 150 40, 166 41, 174 44 C 168 53, 150 54, 136 49 Z"
+              fill="url(#megaMouthInner)"
+            />
+
+            {/* Rahang Bawah Artikulasi (Terhubung alami ke pangkal rahang) */}
+            <g ref={jawRef} style={{ transformOrigin: "138px 45px" }}>
+              <path
+                d="M 135 45 C 148 45, 162 44, 172 45 C 166 53, 150 56, 134 53 Z"
+                fill="url(#megaBellyReal)"
+                stroke="#38bdf8"
+                strokeWidth="0.6"
+                strokeOpacity="0.45"
+              />
+              {/* Gigi Rahang Bawah */}
+              <path
+                d="M 144 45 L 147 41.5 L 150 45 L 153 41.5 L 156 45 L 159 42 L 162 45 L 165 42.5 L 168 45"
+                fill="#e2f2fe"
+              />
+            </g>
+
+            {/* Badan Depan & Moncong Torpedo Aerodinamis */}
+            <path
+              d="M 86 25 C 108 21, 136 22, 158 28 C 171 31, 181 36, 184 40 C 175 43, 156 44, 138 44 L 136 53 C 118 56, 100 56, 86 53 Z"
+              fill="url(#megaDorsalGrad)"
+              stroke="#38bdf8"
+              strokeWidth="0.7"
+              strokeOpacity="0.55"
+            />
+
+            {/* Perut Depan Countershaded */}
+            <path
+              d="M 86 46 C 104 49, 122 50, 137 47 L 136 53 C 118 56, 100 56, 86 53 Z"
+              fill="url(#megaBellyReal)"
+            />
+
+            {/* Gigi Rahang Atas */}
+            <path
+              d="M 143 44 L 146 48 L 149 44 L 152 48 L 155 44 L 158 47.5 L 161 44 L 164 47 L 167 43.5 L 170 46.5 L 173 43"
+              fill="#f0f9ff"
+            />
+
+            {/* Garis Lateral Halus & Highlight Punggung */}
+            <path
+              d="M 92 31 C 118 28, 146 30, 174 37"
+              fill="none"
               stroke="#7dd3fc"
-              strokeWidth="0.4"
+              strokeWidth="0.6"
+              strokeOpacity="0.28"
             />
+
+            {/* 5 Celah Insang Melengkung Khas Hiu */}
+            <g stroke="#38bdf8" strokeWidth="0.95" strokeOpacity="0.55" strokeLinecap="round">
+              <path d="M 116 33 Q 114 39, 116 46" fill="none" />
+              <path d="M 120 33 Q 118 39, 120 46" fill="none" />
+              <path d="M 124 34 Q 122 39, 124 46" fill="none" />
+              <path d="M 128 34 Q 126 40, 128 45" fill="none" />
+              <path d="M 132 35 Q 130 40, 132 45" fill="none" />
+            </g>
+
+            {/* Sirip Dada Lebar (Pectoral Fin - Sedikit mengayun saat meluncur) */}
+            <path
+              ref={pecFinRef}
+              style={{ transformOrigin: "116px 49px" }}
+              d="M 106 49 C 113 62, 124 74, 134 79 C 130 67, 127 57, 125 48 Z"
+              fill="url(#megaDorsalGrad)"
+              stroke="#38bdf8"
+              strokeWidth="0.65"
+              strokeOpacity="0.5"
+            />
+
+            {/* Lubang Hidung (Nare) & Mata Predator Dalam */}
+            <ellipse cx="171" cy="39" rx="1.6" ry="0.9" fill="#071324" />
+            <circle cx="159" cy="35.5" r="2.3" fill="#0c1e35" stroke="#38bdf8" strokeWidth="0.6" />
+            <circle cx="159.4" cy="35.2" r="1.1" fill="#7dd3fc" />
           </g>
-
-          {/* Perut & Sirip Dada */}
-          <path
-            d="M 38 42 C 62 51, 98 54, 133 48 L 132 41 L 39 40 Z"
-            fill="url(#megaBellyGrad)"
-            stroke="#0ea5e9"
-            strokeWidth="0.7"
-            strokeOpacity="0.45"
-          />
-          <path
-            d="M 102 46 C 110 58, 120 69, 127 72 C 124 62, 122 52, 120 46 Z"
-            fill="url(#megaBodyGrad)"
-            stroke="#38bdf8"
-            strokeWidth="0.9"
-            strokeOpacity="0.75"
-          />
-
-          {/* Celah Insang */}
-          <g stroke="#38bdf8" strokeWidth="1" strokeOpacity="0.65" strokeLinecap="round">
-            <path d="M 114 31 Q 112 37, 114 43" fill="none" />
-            <path d="M 118 31 Q 116 37, 118 43" fill="none" />
-            <path d="M 122 31 Q 120 37, 122 43" fill="none" />
-            <path d="M 126 32 Q 124 37, 126 42" fill="none" />
-          </g>
-
-          {/* Mata Predator */}
-          <circle cx="152" cy="33" r="2.2" fill="#38bdf8" />
-          <circle cx="152.5" cy="32.6" r="0.9" fill="#082f49" />
         </svg>
       </div>
     </div>
