@@ -37,7 +37,7 @@ export const projects: Project[] = [
     caseStudy: {
       company: "PT DNA Jaya Group",
       role: "Web Developer Intern (PKL)",
-      period: "Juli – Agustus 2026",
+      period: "20 Juli – 4 Desember 2026",
       problem:
         "PT DNA Jaya Group membutuhkan media survei kepuasan klien yang terstruktur, cepat diakses dari perangkat klien, sekaligus memiliki pusat pemantauan internal yang rapi agar data ulasan dan bukti review mudah diverifikasi.",
       goal:
