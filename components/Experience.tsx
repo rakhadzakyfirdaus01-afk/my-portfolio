@@ -15,13 +15,19 @@ export default function Experience() {
 
   const experience = [
     {
-      title: "PT DNA Client Experience Survey",
-      role: "Frontend Developer",
-      badge: "Client Production",
-      period: "2026",
+      title: "PT DNA Jaya Group",
+      role: "Web Developer Intern (Magang / PKL)",
+      badge: "Magang / PKL",
+      period: "Juli – Agustus 2026",
       description:
-        "Mengembangkan sistem survei kepuasan klien 5-tahap interaktif untuk PT DNA Advertising dengan alur deklarasi Google Maps review, kompresi foto otomatis, dan verifikasi penilaian digital.",
-      tags: ["JavaScript", "HTML5", "CSS3", "Supabase", "Vercel"],
+        "Menjalani program magang pengembangan web untuk sistem survei kepuasan klien dan pengelolaan data internal perusahaan.",
+      activities: [
+        "Membuat halaman web survei klien interaktif menggunakan HTML, CSS, dan JavaScript.",
+        "Membuat dashboard admin yang digunakan khusus oleh admin untuk mengelola data survei.",
+        "Melakukan konfigurasi dan pengaturan database menggunakan Supabase.",
+        "Memperbaiki serta menyempurnakan desain tampilan pada web klien dan dashboard admin.",
+      ],
+      tags: ["HTML5", "CSS3", "JavaScript", "Supabase", "Vercel"],
     },
   ];
 
@@ -100,7 +106,7 @@ export default function Experience() {
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-600/15 text-cyan-400">
                 <Briefcase size={20} />
               </div>
-              <h3 className="text-xl font-bold text-white">Pengalaman & Proyek</h3>
+              <h3 className="text-xl font-bold text-white">Pengalaman Magang</h3>
             </div>
 
             <div className="relative border-l border-zinc-800 ml-4 pl-6 space-y-6">
@@ -128,6 +134,15 @@ export default function Experience() {
                     <p className="mt-2 text-xs leading-relaxed text-zinc-400">
                       {exp.description}
                     </p>
+
+                    <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-zinc-300">
+                      {exp.activities.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
 
                     <div className="mt-4 flex flex-wrap gap-1.5 pt-3 border-t border-zinc-800">
                       {exp.tags.map((t) => (

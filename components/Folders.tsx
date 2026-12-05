@@ -14,7 +14,7 @@ export default function Folders() {
       color: "border-sky-500/30 text-sky-400 bg-sky-500/10",
       description: "Aplikasi web produksi interaktif berbasis arsitektur modern dan integrasi database cloud.",
       items: [
-        { name: "PT DNA Client Survey", desc: "Interactive 5-stage client review workflow" },
+        { name: "PT DNA Client Survey", desc: "Web survei klien & Supabase — PT DNA Jaya Group" },
       ],
     },
     {

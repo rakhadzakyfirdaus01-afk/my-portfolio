@@ -2,12 +2,18 @@
 
 import { useState } from "react";
 import { projects, Project } from "@/data/projects";
-import ProjectModal from "./ProjectModal";
-import { Eye, ArrowUpRight } from "lucide-react";
+import ProjectModal, { ProjectModalTab } from "./ProjectModal";
+import { Eye, ArrowUpRight, BookOpen } from "lucide-react";
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [modalTab, setModalTab] = useState<ProjectModalTab>("case-study");
   const [filter, setFilter] = useState("all");
+
+  const openModal = (project: Project, tab: ProjectModalTab) => {
+    setModalTab(tab);
+    setSelectedProject(project);
+  };
 
   const hasAiProjects = projects.some((p) => p.tags.includes("Gemini AI"));
 
@@ -123,8 +129,17 @@ export default function Projects() {
                 <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-zinc-800/80 pt-5 mt-auto">
                   <button
                     type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800/90 px-5 py-2.5 text-xs font-semibold text-zinc-200 transition-[transform,background-color,color] duration-200 hover:scale-[1.03] active:scale-[0.97] hover:bg-zinc-700 hover:text-white"
+                    onClick={() => openModal(project, "case-study")}
+                    className="inline-flex items-center gap-2 rounded-full border border-sky-500/40 bg-sky-950/50 px-4 py-2.5 text-xs font-semibold text-sky-300 transition-[transform,background-color,border-color] duration-200 hover:scale-[1.03] active:scale-[0.97] hover:border-sky-400 hover:bg-sky-900/50"
+                  >
+                    <BookOpen size={14} />
+                    <span>Studi Kasus</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => openModal(project, "preview")}
+                    className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800/90 px-4 py-2.5 text-xs font-semibold text-zinc-200 transition-[transform,background-color,color] duration-200 hover:scale-[1.03] active:scale-[0.97] hover:bg-zinc-700 hover:text-white"
                   >
                     <Eye size={14} />
                     <span>Coba di Sini</span>
@@ -134,7 +149,7 @@ export default function Projects() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-sky-600 px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-sky-600/20 transition-[transform,background-color] duration-200 hover:scale-[1.03] active:scale-[0.97] hover:bg-sky-500"
+                    className="inline-flex items-center gap-2 rounded-full bg-sky-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-sky-600/20 transition-[transform,background-color] duration-200 hover:scale-[1.03] active:scale-[0.97] hover:bg-sky-500"
                   >
                     <span>Kunjungi Web</span>
                     <ArrowUpRight size={14} />
@@ -146,9 +161,11 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Modal Interaktif */}
+      {/* Modal Interaktif (Tab Studi Kasus & Live Preview) */}
       <ProjectModal
         project={selectedProject}
+        activeTab={modalTab}
+        onTabChange={setModalTab}
         onClose={() => setSelectedProject(null)}
       />
     </section>
