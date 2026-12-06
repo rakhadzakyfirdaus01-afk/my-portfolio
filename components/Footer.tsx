@@ -33,13 +33,13 @@ function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="ocean-zone relative z-10 border-t border-[#294840] bg-[#0b1714] py-10 text-xs text-[#b2c8bf]">
+    <footer className="ocean-zone relative z-10 border-t border-[#26536b] bg-[#081e2d] py-10 text-xs text-[#b8d2e0]">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6">
         <div className="text-center sm:text-left">
-          <div className="font-semibold text-[#eff5f2]">
+          <div className="font-semibold text-[#edf5f9]">
             &copy; {new Date().getFullYear()} Rakha Dzaky Firdaus
           </div>
-          <div className="mt-1 text-[#b2c8bf]">
+          <div className="mt-1 text-[#b8d2e0]">
             SMK Antartika 2 Sidoarjo &middot; Rekayasa Perangkat Lunak (RPL)
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Kunjungi Instagram @d_fr_rak"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#537b6e] bg-[#172e29] text-[#eff5f2] transition-colors hover:border-[#7ed4b8] hover:text-[#7ed4b8]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5a92ae] bg-[#133d54] text-[#edf5f9] transition-colors hover:border-[#8ed5ea] hover:text-[#8ed5ea]"
           >
             <InstagramIcon className="h-4 w-4" />
           </a>
@@ -59,7 +59,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Kunjungi GitHub rakhadzakyfirdaus01-afk"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#537b6e] bg-[#172e29] text-[#eff5f2] transition-colors hover:border-[#7ed4b8] hover:text-[#7ed4b8]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5a92ae] bg-[#133d54] text-[#edf5f9] transition-colors hover:border-[#8ed5ea] hover:text-[#8ed5ea]"
           >
             <GithubIcon className="h-4 w-4" />
           </a>
@@ -68,7 +68,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Kirim Pesan WhatsApp"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#537b6e] bg-[#172e29] text-[#eff5f2] transition-colors hover:border-[#7ed4b8] hover:text-[#7ed4b8]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5a92ae] bg-[#133d54] text-[#edf5f9] transition-colors hover:border-[#8ed5ea] hover:text-[#8ed5ea]"
           >
             <MessageCircle size={16} aria-hidden="true" />
           </a>
@@ -76,7 +76,7 @@ export default function Footer() {
 
         <a
           href="#top"
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#537b6e] bg-[#172e29] px-4 text-xs font-semibold text-[#eff5f2] transition-colors hover:border-[#7ed4b8] hover:text-[#7ed4b8]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#5a92ae] bg-[#133d54] px-4 text-xs font-semibold text-[#edf5f9] transition-colors hover:border-[#8ed5ea] hover:text-[#8ed5ea]"
         >
           <span>Kembali ke Atas</span>
           <ArrowUp size={14} aria-hidden="true" />

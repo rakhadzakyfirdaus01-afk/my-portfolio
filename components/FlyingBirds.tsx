@@ -234,19 +234,19 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
       >
         <defs>
           <linearGradient id={`wingFar-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#3c5449" />
-            <stop offset="65%" stopColor="#263830" />
-            <stop offset="100%" stopColor="#16231d" />
+            <stop offset="0%" stopColor="#35556b" />
+            <stop offset="65%" stopColor="#1f3a4d" />
+            <stop offset="100%" stopColor="#102330" />
           </linearGradient>
           <linearGradient id={`wingNear-${uid}`} x1="20%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stopColor="#2c4138" />
-            <stop offset="50%" stopColor="#1c2c25" />
-            <stop offset="100%" stopColor="#121e19" />
+            <stop offset="0%" stopColor="#264559" />
+            <stop offset="50%" stopColor="#173040" />
+            <stop offset="100%" stopColor="#0e202c" />
           </linearGradient>
           <linearGradient id={`bodyGrad-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#273b32" />
-            <stop offset="55%" stopColor="#182620" />
-            <stop offset="100%" stopColor="#111b17" />
+            <stop offset="0%" stopColor="#213d50" />
+            <stop offset="55%" stopColor="#142937" />
+            <stop offset="100%" stopColor="#0d1d28" />
           </linearGradient>
         </defs>
 
@@ -258,9 +258,9 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
           }}
           d={buildWingPath(11, -4.4, -5.5, -1.2, 0.35, 0.14, 0.04, 0.84)}
           fill={`url(#wingFar-${uid})`}
-          stroke="#5c756a"
+          stroke="#5c7c91"
           strokeWidth="0.6"
-          strokeOpacity="0.45"
+          strokeOpacity="0.48"
           strokeLinejoin="round"
         />
 
@@ -274,16 +274,16 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
           <path
             d="M -18 0.2 L -48 -5.0 L -31 1.8 L -47 8.8 L -18 3.6 Z"
             fill={`url(#bodyGrad-${uid})`}
-            stroke="#5c756a"
+            stroke="#5c7c91"
             strokeWidth="0.55"
             strokeOpacity="0.55"
             strokeLinejoin="round"
           />
           <path
             d="M -19 1.8 L -31 1.8"
-            stroke="#9fb3a8"
+            stroke="#9eb8c9"
             strokeWidth="0.45"
-            strokeOpacity="0.45"
+            strokeOpacity="0.48"
           />
         </g>
 
@@ -297,20 +297,20 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
           <path
             d="M -21 0.5 C -10 -3.2, 4 -4.5, 16 -3.8 C 20 -5.6, 25.5 -5.8, 28 -2.8 C 28.5 -0.8, 26.8 1.6, 23 2.8 C 15 5.8, 2 6.6, -11 4.8 C -16 4.1, -19.5 3.6, -21 2.8 Z"
             fill={`url(#bodyGrad-${uid})`}
-            stroke="#4e665c"
+            stroke="#4c6b80"
             strokeWidth="0.6"
             strokeOpacity="0.55"
           />
           {/* Dada Cerah Alami Burung Walet */}
           <path
             d="M -8 4.4 C 4 6.1, 16 5.3, 24.2 2.1 C 16.8 3.8, 5 4.2, -8 4.4 Z"
-            fill="#e7ede8"
-            fillOpacity="0.88"
+            fill="#f0f6fa"
+            fillOpacity="0.9"
           />
           {/* Paruh Tajam Menghadap Arah Terbang */}
-          <path d="M 27.2 -3.3 L 34.0 -1.7 L 27.4 -0.4 Z" fill="#3e524a" />
+          <path d="M 27.2 -3.3 L 34.0 -1.7 L 27.4 -0.4 Z" fill="#375060" />
           {/* Kilau Mata */}
-          <circle cx="23.8" cy="-2.7" r="1.05" fill="#f3f6f3" />
+          <circle cx="23.8" cy="-2.7" r="1.05" fill="#f4f8fa" />
         </g>
 
         {/* 4. SAYAP DEPAN (NEAR WING - Terartikulasi 2-sendi) */}
@@ -321,9 +321,9 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
           }}
           d={buildWingPath(8, -2.4, -9, 1.8, 0.28, 0.06, 0.04, 1.0)}
           fill={`url(#wingNear-${uid})`}
-          stroke="#6b8579"
+          stroke="#6a8da3"
           strokeWidth="0.7"
-          strokeOpacity="0.65"
+          strokeOpacity="0.68"
           strokeLinejoin="round"
         />
       </svg>
@@ -358,9 +358,9 @@ function MinimalistPerchedSwallow({
         <svg viewBox="0 0 46 40" className="w-full h-full overflow-visible">
           <defs>
             <linearGradient id="perchedSwallowGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-              <stop offset="0%" stopColor="#354b41" />
-              <stop offset="50%" stopColor="#21322a" />
-              <stop offset="100%" stopColor="#13211c" />
+              <stop offset="0%" stopColor="#2e4d61" />
+              <stop offset="50%" stopColor="#1b3445" />
+              <stop offset="100%" stopColor="#102330" />
             </linearGradient>
           </defs>
 
@@ -369,7 +369,7 @@ function MinimalistPerchedSwallow({
             <path
               d="M 24 25 L 38 38 L 31 35 L 34 40 L 22 28 Z"
               fill="url(#perchedSwallowGrad)"
-              stroke="#5c756a"
+              stroke="#5c7c91"
               strokeWidth="0.55"
               strokeOpacity="0.6"
             />
@@ -378,7 +378,7 @@ function MinimalistPerchedSwallow({
           {/* Kaki mungil mencengkeram ranting */}
           <path
             d="M 16 28 L 15 32.5 M 19 28 L 18 32.5"
-            stroke="#3e524a"
+            stroke="#375060"
             strokeWidth="1"
             strokeLinecap="round"
           />
@@ -387,7 +387,7 @@ function MinimalistPerchedSwallow({
           <path
             d="M 15 14 C 20 13, 25 16, 27 21 C 29 25, 27 29, 24 32 C 21 31, 18 28, 16 23 C 14 19, 14 16, 15 14 Z"
             fill="url(#perchedSwallowGrad)"
-            stroke="#5c756a"
+            stroke="#5c7c91"
             strokeWidth="0.6"
             strokeOpacity="0.65"
           />
@@ -395,8 +395,8 @@ function MinimalistPerchedSwallow({
           {/* Sayap tertutup rapi menyilang di punggung */}
           <path
             d="M 16 16 C 18 16, 27 21, 30 28 C 27 28.5, 22 27, 18 22 Z"
-            fill="#16241e"
-            stroke="#6b8579"
+            fill="#142937"
+            stroke="#6a8da3"
             strokeWidth="0.55"
             strokeOpacity="0.6"
           />
@@ -405,13 +405,13 @@ function MinimalistPerchedSwallow({
           <g className="anim-perched-head">
             <path
               d="M 9 15 C 8 11, 11 8, 15 8 C 18 8, 20 10, 19 14 C 16 13, 12 13, 9 15 Z"
-              fill="#24382f"
-              stroke="#5c756a"
+              fill="#1f3a4d"
+              stroke="#5c7c91"
               strokeWidth="0.5"
               strokeOpacity="0.65"
             />
-            <path d="M 3.8 14 L 9 12.4 L 9 15.8 Z" fill="#3e524a" />
-            <circle cx="12.2" cy="11.4" r="0.8" fill="#f3f6f3" />
+            <path d="M 3.8 14 L 9 12.4 L 9 15.8 Z" fill="#375060" />
+            <circle cx="12.2" cy="11.4" r="0.8" fill="#f4f8fa" />
           </g>
         </svg>
       </div>

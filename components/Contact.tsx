@@ -60,33 +60,33 @@ export default function Contact() {
   return (
     <section
       id="kontak"
-      className="relative z-10 scroll-mt-20 border-t border-[#294840] py-16 sm:py-24"
+      className="relative z-10 scroll-mt-20 border-t border-[#26536b] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 items-start">
           {/* Kolom Kiri: Daftar Saluran Kontak Bergaris */}
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs font-medium text-[#7ed4b8]">
+            <p className="font-mono text-xs font-medium text-[#8ed5ea]">
               06 / Kontak
             </p>
-            <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#eff5f2] sm:text-4xl">
+            <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#edf5f9] sm:text-4xl">
               Hubungi Saya
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#b2c8bf]">
+            <p className="mt-3 text-sm leading-relaxed text-[#b8d2e0]">
               Terbuka untuk diskusi proyek web, kesempatan magang, atau kerja sama pengembangan aplikasi.
             </p>
 
-            <ul className="mt-7 divide-y divide-[#294840] border-y border-[#294840]">
+            <ul className="mt-7 divide-y divide-[#26536b] border-y border-[#26536b]">
               <li>
                 <a
                   href="https://wa.me/6281228358630?text=Halo%20Rakha,%20saya%20melihat%20portofolio%20Anda."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#eff5f2] transition-colors hover:text-[#7ed4b8]"
+                  className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#edf5f9] transition-colors hover:text-[#8ed5ea]"
                 >
-                  <MessageCircle size={18} aria-hidden="true" className="shrink-0 text-[#7ed4b8]" />
+                  <MessageCircle size={18} aria-hidden="true" className="shrink-0 text-[#8ed5ea]" />
                   <div className="min-w-0">
-                    <div className="text-xs text-[#b2c8bf]">WhatsApp</div>
+                    <div className="text-xs text-[#b8d2e0]">WhatsApp</div>
                     <div className="text-sm font-semibold">+62 812-2835-8630</div>
                   </div>
                 </a>
@@ -95,11 +95,11 @@ export default function Contact() {
               <li>
                 <a
                   href="mailto:rakhadzakyfirdaus01@gmail.com"
-                  className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#eff5f2] transition-colors hover:text-[#7ed4b8]"
+                  className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#edf5f9] transition-colors hover:text-[#8ed5ea]"
                 >
-                  <Mail size={18} aria-hidden="true" className="shrink-0 text-[#7ed4b8]" />
+                  <Mail size={18} aria-hidden="true" className="shrink-0 text-[#8ed5ea]" />
                   <div className="min-w-0">
-                    <div className="text-xs text-[#b2c8bf]">Email</div>
+                    <div className="text-xs text-[#b8d2e0]">Email</div>
                     <div className="truncate text-sm font-semibold">
                       rakhadzakyfirdaus01@gmail.com
                     </div>
@@ -112,11 +112,11 @@ export default function Contact() {
                   href="https://github.com/rakhadzakyfirdaus01-afk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#eff5f2] transition-colors hover:text-[#7ed4b8]"
+                  className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#edf5f9] transition-colors hover:text-[#8ed5ea]"
                 >
-                  <GithubIcon className="h-[18px] w-[18px] shrink-0 text-[#7ed4b8]" />
+                  <GithubIcon className="h-[18px] w-[18px] shrink-0 text-[#8ed5ea]" />
                   <div className="min-w-0">
-                    <div className="text-xs text-[#b2c8bf]">GitHub</div>
+                    <div className="text-xs text-[#b8d2e0]">GitHub</div>
                     <div className="text-sm font-semibold">rakhadzakyfirdaus01-afk</div>
                   </div>
                 </a>
@@ -127,20 +127,20 @@ export default function Contact() {
                   href="https://www.instagram.com/d_fr_rak"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#eff5f2] transition-colors hover:text-[#7ed4b8]"
+                  className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#edf5f9] transition-colors hover:text-[#8ed5ea]"
                 >
-                  <InstagramIcon className="h-[18px] w-[18px] shrink-0 text-[#7ed4b8]" />
+                  <InstagramIcon className="h-[18px] w-[18px] shrink-0 text-[#8ed5ea]" />
                   <div className="min-w-0">
-                    <div className="text-xs text-[#b2c8bf]">Instagram</div>
+                    <div className="text-xs text-[#b8d2e0]">Instagram</div>
                     <div className="text-sm font-semibold">@d_fr_rak</div>
                   </div>
                 </a>
               </li>
 
-              <li className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#eff5f2]">
-                <MapPin size={18} aria-hidden="true" className="shrink-0 text-[#7ed4b8]" />
+              <li className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#edf5f9]">
+                <MapPin size={18} aria-hidden="true" className="shrink-0 text-[#8ed5ea]" />
                 <div>
-                  <div className="text-xs text-[#b2c8bf]">Domisili</div>
+                  <div className="text-xs text-[#b8d2e0]">Domisili</div>
                   <div className="text-sm font-semibold">Sidoarjo, Jawa Timur, Indonesia</div>
                 </div>
               </li>
@@ -149,11 +149,11 @@ export default function Contact() {
 
           {/* Kolom Kanan: Form Kirim Pesan ke WhatsApp */}
           <div className="lg:col-span-7">
-            <div className="rounded-xl border border-[#294840] bg-[#172e29] p-6 sm:p-8">
-              <h3 className="font-display text-xl font-semibold text-[#eff5f2]">
+            <div className="rounded-xl border border-[#26536b] bg-[#133d54] p-6 sm:p-8">
+              <h3 className="font-display text-xl font-semibold text-[#edf5f9]">
                 Kirim Pesan Cepat
               </h3>
-              <p className="mt-1.5 text-sm text-[#b2c8bf]">
+              <p className="mt-1.5 text-sm text-[#b8d2e0]">
                 Isi formulir singkat ini untuk langsung membuka percakapan WhatsApp.
               </p>
 
@@ -161,7 +161,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-nama"
-                    className="mb-1.5 block text-sm font-semibold text-[#eff5f2]"
+                    className="mb-1.5 block text-sm font-semibold text-[#edf5f9]"
                   >
                     Nama Anda
                   </label>
@@ -175,7 +175,7 @@ export default function Contact() {
                       if (errorMsg) setErrorMsg("");
                     }}
                     placeholder="Nama lengkap Anda"
-                    className="min-h-[44px] w-full rounded-lg border border-[#537b6e] bg-[#0c1916] px-4 py-2.5 text-sm text-[#eff5f2] placeholder-[#94b3a8]"
+                    className="min-h-[44px] w-full rounded-lg border border-[#5a92ae] bg-[#092231] px-4 py-2.5 text-sm text-[#edf5f9] placeholder-[#9bbbd0]"
                     required
                   />
                 </div>
@@ -183,7 +183,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-pesan"
-                    className="mb-1.5 block text-sm font-semibold text-[#eff5f2]"
+                    className="mb-1.5 block text-sm font-semibold text-[#edf5f9]"
                   >
                     Pesan atau Pertanyaan
                   </label>
@@ -197,7 +197,7 @@ export default function Contact() {
                       if (errorMsg) setErrorMsg("");
                     }}
                     placeholder="Tulis pesan atau detail diskusi di sini"
-                    className="w-full resize-y rounded-lg border border-[#537b6e] bg-[#0c1916] px-4 py-3 text-sm text-[#eff5f2] placeholder-[#94b3a8]"
+                    className="w-full resize-y rounded-lg border border-[#5a92ae] bg-[#092231] px-4 py-3 text-sm text-[#edf5f9] placeholder-[#9bbbd0]"
                     required
                   />
                 </div>
@@ -214,7 +214,7 @@ export default function Contact() {
                 {statusMsg && (
                   <p
                     role="status"
-                    className="rounded-lg border border-[#537b6e] bg-[#0d1c19] px-3.5 py-2.5 text-xs font-medium text-[#7ed4b8]"
+                    className="rounded-lg border border-[#5a92ae] bg-[#081e2d] px-3.5 py-2.5 text-xs font-medium text-[#8ed5ea]"
                   >
                     {statusMsg}
                   </p>
@@ -222,7 +222,7 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#7ed4b8] px-6 py-3 text-sm font-semibold text-[#0d1c19] transition-colors hover:bg-[#95dec6] active:bg-[#66c1a3]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#8ed5ea] px-6 py-3 text-sm font-semibold text-[#081e2d] transition-colors hover:bg-[#a6dff0] active:bg-[#75c5dd]"
                 >
                   <Send size={15} aria-hidden="true" />
                   <span>Kirim Pesan ke WhatsApp</span>

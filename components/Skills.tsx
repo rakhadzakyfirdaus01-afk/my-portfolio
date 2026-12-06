@@ -52,22 +52,21 @@ export default function Skills() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Kolom Kiri: Judul & Kontrol Interaktif Megalodon */}
           <div className="lg:col-span-4">
-            <p className="font-mono text-xs font-medium text-[#7ed4b8]">
+            <p className="font-mono text-xs font-medium text-[#8ed5ea]">
               05 / Keahlian
             </p>
-            <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#eff5f2] sm:text-4xl">
+            <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#edf5f9] sm:text-4xl">
               Teknologi dan Keahlian
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#b2c8bf]">
+            <p className="mt-3 text-sm leading-relaxed text-[#b8d2e0]">
               Bahasa pemrograman, framework, dan perangkat kerja yang saya pakai sehari-hari. Klik label keahlian atau area laut di sekitar bagian ini untuk memberi makan Megalodon.
             </p>
 
-            {/* Tombol Interaktif Megalodon (Tanpa emoji, pakai siluet sirip kecil & counter) */}
             <div className="mt-6">
               <button
                 type="button"
                 onClick={(e) => feedMegalodon(undefined, e.clientX, e.clientY)}
-                className="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg border border-[#537b6e] bg-[#172e29] px-4 py-2 text-xs font-semibold text-[#eff5f2] transition-colors hover:border-[#7ed4b8] hover:bg-[#1e3c35] active:bg-[#132924]"
+                className="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg border border-[#5a92ae] bg-[#133d54] px-4 py-2 text-xs font-semibold text-[#edf5f9] transition-colors hover:border-[#8ed5ea] hover:bg-[#194b66] active:bg-[#0d2f42]"
                 title="Klik tombol atau klik area laut untuk memberi makan huruf kecil ke Megalodon"
               >
                 <svg
@@ -76,7 +75,7 @@ export default function Skills() {
                   viewBox="0 0 18 14"
                   fill="none"
                   aria-hidden="true"
-                  className="text-[#7ed4b8]"
+                  className="text-[#8ed5ea]"
                 >
                   <path
                     d="M2 13 C 4 6, 9 2, 13 1 C 12 6, 13 10, 16 13 Z"
@@ -84,27 +83,27 @@ export default function Skills() {
                   />
                 </svg>
                 <span>Beri Makan Megalodon</span>
-                <span className="rounded bg-[#0d1c19] px-2 py-0.5 font-mono text-xs text-[#7ed4b8]">
+                <span className="rounded bg-[#081e2d] px-2 py-0.5 font-mono text-xs text-[#8ed5ea]">
                   {eatenCount}
                 </span>
               </button>
             </div>
           </div>
 
-          {/* Kolom Kanan: Daftar Baris Bergaris (Berbeda ritme dengan bagian sebelumnya) */}
-          <div className="lg:col-span-8 divide-y divide-[#294840] border-y border-[#294840]">
+          {/* Kolom Kanan: Daftar Baris Bergaris */}
+          <div className="lg:col-span-8 divide-y divide-[#26536b] border-y border-[#26536b]">
             {SKILL_GROUPS.map((group) => (
               <div key={group.category} className="py-6 first:pt-2">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h3 className="text-lg font-bold text-[#eff5f2]">
+                  <h3 className="text-lg font-bold text-[#edf5f9]">
                     {group.category}
                   </h3>
-                  <span className="font-mono text-xs text-[#b2c8bf]">
+                  <span className="font-mono text-xs text-[#b8d2e0]">
                     {group.skills.length} item
                   </span>
                 </div>
 
-                <p className="mt-1.5 text-sm text-[#b2c8bf]">
+                <p className="mt-1.5 text-sm text-[#b8d2e0]">
                   {group.description}
                 </p>
 
@@ -115,7 +114,7 @@ export default function Skills() {
                       key={skill}
                       onClick={(e) => feedMegalodon(skill, e.clientX, e.clientY)}
                       onMouseEnter={(e) => feedMegalodon(skill, e.clientX, e.clientY)}
-                      className="inline-flex min-h-[44px] items-center rounded-lg border border-[#537b6e] bg-[#172e29] px-3.5 py-2 text-xs font-medium text-[#eff5f2] transition-colors hover:border-[#7ed4b8] hover:bg-[#1e3c35] hover:text-[#7ed4b8] active:bg-[#0d1c19]"
+                      className="inline-flex min-h-[44px] items-center rounded-lg border border-[#5a92ae] bg-[#133d54] px-3.5 py-2 text-xs font-medium text-[#edf5f9] transition-colors hover:border-[#8ed5ea] hover:bg-[#194b66] hover:text-[#8ed5ea] active:bg-[#081e2d]"
                       title={`Lempar huruf dari ${skill} untuk Megalodon`}
                     >
                       {skill}

@@ -5,30 +5,26 @@ export default function Hero() {
     <section className="relative overflow-hidden bg-transparent pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          {/* Lokasi & Status Singkat (Polos, tanpa pil/titik dekoratif) */}
-          <p className="font-mono text-xs font-medium text-[#3e524a]">
+          <p className="font-mono text-xs font-medium text-[#375060]">
             Sidoarjo, Jawa Timur &middot; Siswa RPL SMK Antartika 2 Sidoarjo
           </p>
 
-          {/* Judul Utama Editorial Solid Tanpa Gradasi AI */}
-          <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-[#13211c] leading-[1.08] sm:text-6xl lg:text-[4.25rem]">
+          <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-[#102330] leading-[1.08] sm:text-6xl lg:text-[4.25rem]">
             Rakha Dzaky Firdaus
           </h1>
 
-          <p className="mt-3 text-lg font-semibold text-[#1b5644] sm:text-xl">
+          <p className="mt-3 text-lg font-semibold text-[#145374] sm:text-xl">
             Web Developer
           </p>
 
-          {/* Ringkasan Singkat Nyata */}
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#3e524a]">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#375060]">
             Saya merancang dan membangun aplikasi web interaktif memakai HTML, CSS, JavaScript, Next.js, dan Supabase. Selama magang di PT DNA Jaya Group, saya mengerjakan web survei klien publik beserta dashboard admin internalnya.
           </p>
 
-          {/* Aksi Utama dengan Hirarki Jelas */}
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               href="#proyek"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#1b5644] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#144335] active:bg-[#0f3429]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#145374] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0e3e58] active:bg-[#0a2f43]"
             >
               Lihat Proyek
             </Link>
@@ -38,7 +34,7 @@ export default function Hero() {
               download="CV_Rakha_Dzaky_Firdaus.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#6b8579] bg-white px-5 py-2.5 text-sm font-semibold text-[#13211c] transition-colors hover:bg-[#e7ede8] active:bg-[#dce5df]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#5c7c91] bg-white px-5 py-2.5 text-sm font-semibold text-[#102330] transition-colors hover:bg-[#e5eef4] active:bg-[#d7e5ee]"
             >
               Unduh CV (PDF)
             </a>
@@ -47,7 +43,7 @@ export default function Hero() {
               href="https://wa.me/6281228358630?text=Halo%20Rakha,%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center px-2 text-sm font-semibold text-[#1b5644] underline decoration-[#6b8579] underline-offset-4 transition-colors hover:text-[#144335] hover:decoration-[#144335]"
+              className="inline-flex min-h-[44px] items-center px-2 text-sm font-semibold text-[#145374] underline decoration-[#5c7c91] underline-offset-4 transition-colors hover:text-[#0e3e58] hover:decoration-[#0e3e58]"
             >
               Hubungi via WhatsApp
             </a>

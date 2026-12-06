@@ -679,7 +679,7 @@ export default function Megalodon() {
             wakeRef.current[i].el = el;
           }}
           style={{ opacity: 0 }}
-          className="absolute top-0 left-0 rounded-full border border-[#7ed4b8]/40 bg-[#7ed4b8]/15 will-change-transform"
+          className="absolute top-0 left-0 rounded-full border border-[#b8d2e0]/45 bg-[#edf5f9]/15 will-change-transform"
         />
       ))}
 
@@ -691,7 +691,7 @@ export default function Megalodon() {
             snacksRef.current[i].el = el;
           }}
           style={{ opacity: 0 }}
-          className="absolute top-0 left-0 inline-flex h-6 w-6 items-center justify-center rounded-md border border-[#537b6e] bg-[#172e29]/90 font-mono text-xs font-bold text-[#eff5f2] will-change-transform"
+          className="absolute top-0 left-0 inline-flex h-6 w-6 items-center justify-center rounded-md border border-[#5a92ae] bg-[#133d54]/90 font-mono text-xs font-bold text-[#edf5f9] will-change-transform"
         />
       ))}
 
@@ -703,7 +703,7 @@ export default function Megalodon() {
             exitsRef.current[i].el = el;
           }}
           style={{ opacity: 0 }}
-          className="absolute top-0 left-0 font-mono text-[11px] font-bold text-[#e6c280] will-change-transform"
+          className="absolute top-0 left-0 font-mono text-[11px] font-bold text-[#e8c488] will-change-transform"
         />
       ))}
 
@@ -715,7 +715,7 @@ export default function Megalodon() {
             chompsRef.current[i].el = el;
           }}
           style={{ opacity: 0 }}
-          className="absolute top-0 left-0 font-mono text-[11px] font-extrabold text-[#7ed4b8] tracking-wide will-change-transform"
+          className="absolute top-0 left-0 font-mono text-[11px] font-extrabold text-[#8ed5ea] tracking-wide will-change-transform"
         >
           *chomp!*
         </span>
@@ -728,20 +728,20 @@ export default function Megalodon() {
       >
         <svg viewBox="0 0 190 88" className="w-full h-full overflow-visible">
           <defs>
-            {/* Shading punggung hiu laut dalam hijau pinus gelap */}
+            {/* Shading punggung hiu pelagis alami (steel-ocean countershading) */}
             <linearGradient id="megaDorsalGrad" x1="20%" y1="0%" x2="80%" y2="100%">
-              <stop offset="0%" stopColor="#355a50" />
-              <stop offset="48%" stopColor="#1c362f" />
-              <stop offset="100%" stopColor="#0d1c18" />
+              <stop offset="0%" stopColor="#3d647a" />
+              <stop offset="48%" stopColor="#1e3f53" />
+              <stop offset="100%" stopColor="#0d2230" />
             </linearGradient>
-            {/* Shading perut hiu countershading alami */}
+            {/* Shading perut hiu perak-abu alami */}
             <linearGradient id="megaBellyReal" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#638077" stopOpacity="0.88" />
-              <stop offset="100%" stopColor="#2c443d" stopOpacity="0.95" />
+              <stop offset="0%" stopColor="#85a0b0" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#3c5869" stopOpacity="0.95" />
             </linearGradient>
             {/* Rongga mulut bagian dalam */}
             <linearGradient id="megaMouthInner" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#1c0f13" />
+              <stop offset="0%" stopColor="#1c0f14" />
               <stop offset="100%" stopColor="#4c1824" />
             </linearGradient>
           </defs>
@@ -753,9 +753,9 @@ export default function Megalodon() {
               <path
                 d="M 46 37 C 32 28, 18 14, 6 6 C 14 21, 20 32, 22 41 C 19 49, 14 58, 12 69 C 24 61, 35 52, 46 45 Z"
                 fill="url(#megaDorsalGrad)"
-                stroke="#7ed4b8"
+                stroke="#8ed5ea"
                 strokeWidth="0.65"
-                strokeOpacity="0.42"
+                strokeOpacity="0.45"
               />
             </g>
 
@@ -763,36 +763,36 @@ export default function Megalodon() {
             <path
               d="M 55 34 C 58 29, 63 26, 66 26 C 65 30, 66 33, 68 35 Z"
               fill="url(#megaDorsalGrad)"
-              stroke="#7ed4b8"
+              stroke="#8ed5ea"
               strokeWidth="0.5"
-              strokeOpacity="0.38"
+              strokeOpacity="0.4"
             />
 
             {/* Sirip Dubur (Bagian Bawah Pangkal Ekor, tempat keluarnya huruf) */}
             <path
               d="M 54 47 C 52 52, 49 56, 47 57 C 54 55, 59 51, 63 48 Z"
               fill="url(#megaDorsalGrad)"
-              stroke="#7ed4b8"
+              stroke="#8ed5ea"
               strokeWidth="0.5"
-              strokeOpacity="0.38"
+              strokeOpacity="0.4"
             />
 
             {/* Sirip Perut (Pelvic Fin) */}
             <path
               d="M 74 50 C 71 57, 68 62, 66 64 C 74 61, 80 56, 85 51 Z"
               fill="url(#megaDorsalGrad)"
-              stroke="#7ed4b8"
+              stroke="#8ed5ea"
               strokeWidth="0.5"
-              strokeOpacity="0.38"
+              strokeOpacity="0.4"
             />
 
             {/* Batang Belakang (Caudal Peduncle) dengan overlap mulus ke badan depan */}
             <path
               d="M 42 38 C 56 32, 74 27, 94 25 L 94 54 C 74 52, 56 48, 42 44 Z"
               fill="url(#megaDorsalGrad)"
-              stroke="#7ed4b8"
+              stroke="#8ed5ea"
               strokeWidth="0.55"
-              strokeOpacity="0.34"
+              strokeOpacity="0.35"
             />
             <path
               d="M 44 43 C 58 47, 74 51, 94 53 L 94 46 C 75 46, 58 44, 44 41 Z"
@@ -806,9 +806,9 @@ export default function Megalodon() {
             <path
               d="M 84 26 C 89 12, 99 3, 107 2 C 106 12, 109 20, 118 25 Z"
               fill="url(#megaDorsalGrad)"
-              stroke="#7ed4b8"
+              stroke="#8ed5ea"
               strokeWidth="0.7"
-              strokeOpacity="0.46"
+              strokeOpacity="0.48"
             />
 
             {/* Rongga Mulut Dalam (Terlihat saat rahang bawah membuka) */}
@@ -822,14 +822,14 @@ export default function Megalodon() {
               <path
                 d="M 135 45 C 148 45, 162 44, 172 45 C 166 53, 150 56, 134 53 Z"
                 fill="url(#megaBellyReal)"
-                stroke="#7ed4b8"
+                stroke="#8ed5ea"
                 strokeWidth="0.6"
-                strokeOpacity="0.42"
+                strokeOpacity="0.44"
               />
               {/* Gigi Rahang Bawah */}
               <path
                 d="M 144 45 L 147 41.5 L 150 45 L 153 41.5 L 156 45 L 159 42 L 162 45 L 165 42.5 L 168 45"
-                fill="#eff5f2"
+                fill="#edf5f9"
               />
             </g>
 
@@ -837,9 +837,9 @@ export default function Megalodon() {
             <path
               d="M 86 25 C 108 21, 136 22, 158 28 C 171 31, 181 36, 184 40 C 175 43, 156 44, 138 44 L 136 53 C 118 56, 100 56, 86 53 Z"
               fill="url(#megaDorsalGrad)"
-              stroke="#7ed4b8"
+              stroke="#8ed5ea"
               strokeWidth="0.7"
-              strokeOpacity="0.48"
+              strokeOpacity="0.5"
             />
 
             {/* Perut Depan Countershaded */}
@@ -851,20 +851,20 @@ export default function Megalodon() {
             {/* Gigi Rahang Atas */}
             <path
               d="M 143 44 L 146 48 L 149 44 L 152 48 L 155 44 L 158 47.5 L 161 44 L 164 47 L 167 43.5 L 170 46.5 L 173 43"
-              fill="#eff5f2"
+              fill="#edf5f9"
             />
 
             {/* Garis Lateral Halus & Highlight Punggung */}
             <path
               d="M 92 31 C 118 28, 146 30, 174 37"
               fill="none"
-              stroke="#9fdcc8"
+              stroke="#b8d2e0"
               strokeWidth="0.6"
-              strokeOpacity="0.28"
+              strokeOpacity="0.3"
             />
 
             {/* 5 Celah Insang Melengkung Khas Hiu */}
-            <g stroke="#7ed4b8" strokeWidth="0.95" strokeOpacity="0.48" strokeLinecap="round">
+            <g stroke="#8ed5ea" strokeWidth="0.95" strokeOpacity="0.48" strokeLinecap="round">
               <path d="M 116 33 Q 114 39, 116 46" fill="none" />
               <path d="M 120 33 Q 118 39, 120 46" fill="none" />
               <path d="M 124 34 Q 122 39, 124 46" fill="none" />
@@ -878,15 +878,15 @@ export default function Megalodon() {
               style={{ transformOrigin: "116px 49px" }}
               d="M 106 49 C 113 62, 124 74, 134 79 C 130 67, 127 57, 125 48 Z"
               fill="url(#megaDorsalGrad)"
-              stroke="#7ed4b8"
+              stroke="#8ed5ea"
               strokeWidth="0.65"
-              strokeOpacity="0.44"
+              strokeOpacity="0.45"
             />
 
             {/* Lubang Hidung (Nare) & Mata Predator Dalam */}
-            <ellipse cx="171" cy="39" rx="1.6" ry="0.9" fill="#091512" />
-            <circle cx="159" cy="35.5" r="2.3" fill="#0d1e1a" stroke="#7ed4b8" strokeWidth="0.6" />
-            <circle cx="159.4" cy="35.2" r="1.1" fill="#a7e2cf" />
+            <ellipse cx="171" cy="39" rx="1.6" ry="0.9" fill="#081a26" />
+            <circle cx="159" cy="35.5" r="2.3" fill="#0b2333" stroke="#8ed5ea" strokeWidth="0.6" />
+            <circle cx="159.4" cy="35.2" r="1.1" fill="#b8e5f2" />
           </g>
         </svg>
       </div>

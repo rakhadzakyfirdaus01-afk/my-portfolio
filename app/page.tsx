@@ -16,17 +16,23 @@ export default function Home() {
   return (
     <div
       id="top"
-      className="relative min-h-screen bg-[#f3f6f3] text-[#13211c] selection:bg-[#1b5644] selection:text-white"
+      className="relative min-h-screen bg-[#f4f8fa] text-[#102330] selection:bg-[#145374] selection:text-white"
     >
       {/* Skip link untuk aksesibilitas keyboard (R-32) */}
       <a
         href="#konten-utama"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-[#1b5644] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-[#145374] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
       >
         Langsung ke konten utama
       </a>
 
-      {/* Awan Pagi Lembut di Langit */}
+      {/* Sapuan Langit Pagi Alami (Alam Udara) di bagian atas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 right-0 z-0 h-[760px] bg-gradient-to-b from-[#dcebf5] via-[#eaf3f8] to-[#f4f8fa]"
+      />
+
+      {/* Awan Kumulus Pagi di Alam Udara */}
       <Clouds />
 
       {/* Kawanan Burung Walet & Ranting di Langit Atas */}
@@ -37,32 +43,43 @@ export default function Home() {
 
       {/* Konten Utama */}
       <main id="konten-utama" className="relative z-10">
-        {/* Bagian Langit Pagi & Daratan */}
+        {/* Bagian Alam Udara & Pesisir */}
         <Hero />
         <About />
         <Experience />
         <Folders />
         <Projects />
 
-        {/* Transisi Horizon Menuju Zona Samudra Hijau Pinus Gelap */}
+        {/* Transisi Permukaan Ombak Berlapis (Dari Udara Terang Menyelam ke Lautan Dalam) */}
         <div
           aria-hidden="true"
-          className="relative -mb-px w-full overflow-hidden bg-[#f3f6f3] leading-none"
+          className="relative -mb-px w-full overflow-hidden bg-[#f4f8fa] leading-none"
         >
           <svg
-            viewBox="0 0 1440 72"
+            viewBox="0 0 1440 112"
             preserveAspectRatio="none"
-            className="block h-10 w-full sm:h-16"
+            className="block h-16 w-full sm:h-24"
           >
+            {/* Lapisan Buih / Permukaan Dangkal */}
             <path
-              d="M0 32 C 260 66, 520 4, 840 34 C 1100 58, 1290 18, 1440 28 L 1440 72 L 0 72 Z"
-              fill="#112420"
+              d="M0 44 C 220 12, 460 68, 740 34 C 1020 2, 1260 56, 1440 28 L 1440 112 L 0 112 Z"
+              fill="#cce0ec"
+            />
+            {/* Lapisan Arus Tengah Pesisir */}
+            <path
+              d="M0 62 C 280 92, 540 26, 860 56 C 1110 80, 1290 36, 1440 50 L 1440 112 L 0 112 Z"
+              fill="#1c5674"
+            />
+            {/* Lapisan Permukaan Laut Pelagis */}
+            <path
+              d="M0 78 C 260 52, 520 96, 840 68 C 1100 46, 1300 84, 1440 66 L 1440 112 L 0 112 Z"
+              fill="#0e3449"
             />
           </svg>
         </div>
 
-        {/* Zona Samudra Dalam: Ikan, Megalodon Interaktif, Keahlian & Kontak */}
-        <div className="ocean-zone relative bg-gradient-to-b from-[#112420] to-[#0d1c19] text-[#eff5f2]">
+        {/* Zona Alam Lautan Dalam: Sinar Bawah Air, Ikan, Megalodon Interaktif, Keahlian & Kontak */}
+        <div className="ocean-zone relative bg-gradient-to-b from-[#0e3449] via-[#0b283a] to-[#081e2d] text-[#edf5f9]">
           <OceanAtmosphere />
           <Megalodon />
           <Skills />
@@ -70,7 +87,7 @@ export default function Home() {
         </div>
       </main>
 
-      {/* Colophon Footer */}
+      {/* Colophon Dasar Laut */}
       <Footer />
     </div>
   );

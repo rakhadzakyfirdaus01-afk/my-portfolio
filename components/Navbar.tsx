@@ -80,7 +80,6 @@ export default function Navbar() {
     };
   }, []);
 
-  // Tutup menu mobile dengan Escape dan kembalikan fokus ke tombol pemicu (R-32)
   useEffect(() => {
     if (!mobileOpen) return;
 
@@ -115,13 +114,13 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#c9d6ce] bg-[#f3f6f3]/95">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#c4d6e2] bg-[#f4f8fa]/95">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         {/* Wordmark Editorial */}
         <a
           href="#top"
           onClick={() => handleNavClick("tentang")}
-          className="font-display inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap text-base font-bold tracking-tight text-[#13211c] hover:text-[#1b5644] transition-colors"
+          className="font-display inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap text-base font-bold tracking-tight text-[#102330] hover:text-[#145374] transition-colors"
         >
           Rakha D. Firdaus
         </a>
@@ -138,8 +137,8 @@ export default function Navbar() {
                 aria-current={isActive ? "location" : undefined}
                 className={`inline-flex min-h-[44px] items-center whitespace-nowrap px-2.5 lg:px-3 text-sm transition-colors border-b-2 ${
                   isActive
-                    ? "border-[#1b5644] font-semibold text-[#1b5644]"
-                    : "border-transparent font-medium text-[#3e524a] hover:text-[#13211c] hover:border-[#c9d6ce]"
+                    ? "border-[#145374] font-semibold text-[#145374]"
+                    : "border-transparent font-medium text-[#375060] hover:text-[#102330] hover:border-[#c4d6e2]"
                 }`}
               >
                 {link.label}
@@ -148,7 +147,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Aksi Kanan: Kontrol Jeda Animasi (R-39), WhatsApp & Menu Mobile */}
+        {/* Aksi Kanan: Kontrol Jeda Animasi, WhatsApp & Menu Mobile */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -156,7 +155,7 @@ export default function Navbar() {
             aria-pressed={motionPaused}
             aria-label={motionPaused ? "Jalankan animasi latar" : "Jeda animasi latar"}
             title={motionPaused ? "Jalankan animasi awan, burung, dan Megalodon" : "Jeda animasi awan, burung, dan Megalodon"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#6b8579] bg-white px-2.5 text-xs font-semibold text-[#13211c] transition-colors hover:bg-[#e7ede8] active:bg-[#dce5df]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#5c7c91] bg-white px-2.5 text-xs font-semibold text-[#102330] transition-colors hover:bg-[#e5eef4] active:bg-[#d7e5ee]"
           >
             {motionPaused ? (
               <Play size={14} aria-hidden="true" />
@@ -170,7 +169,7 @@ export default function Navbar() {
             href="https://wa.me/6281228358630?text=Halo%20Rakha,%20saya%20melihat%20portofolio%20Anda."
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex min-h-[44px] items-center rounded-lg bg-[#1b5644] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#144335] active:bg-[#0f3429]"
+            className="hidden sm:inline-flex min-h-[44px] items-center rounded-lg bg-[#145374] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0e3e58] active:bg-[#0a2f43]"
           >
             WhatsApp
           </a>
@@ -181,7 +180,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="inline-flex md:hidden min-h-[44px] items-center gap-1.5 rounded-lg border border-[#6b8579] bg-white px-3 text-xs font-semibold text-[#13211c] transition-colors hover:bg-[#e7ede8] active:bg-[#dce5df]"
+            className="inline-flex md:hidden min-h-[44px] items-center gap-1.5 rounded-lg border border-[#5c7c91] bg-white px-3 text-xs font-semibold text-[#102330] transition-colors hover:bg-[#e5eef4] active:bg-[#d7e5ee]"
           >
             {mobileOpen ? (
               <X size={16} aria-hidden="true" />
@@ -198,7 +197,7 @@ export default function Navbar() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Navigasi mobile"
-          className="md:hidden border-t border-[#c9d6ce] bg-[#f3f6f3] px-4 py-3"
+          className="md:hidden border-t border-[#c4d6e2] bg-[#f4f8fa] px-4 py-3"
         >
           <ul className="space-y-1">
             {NAV_LINKS.map((link) => {
@@ -211,8 +210,8 @@ export default function Navbar() {
                     aria-current={isActive ? "location" : undefined}
                     className={`flex min-h-[44px] items-center justify-between rounded-lg px-3.5 text-sm transition-colors ${
                       isActive
-                        ? "bg-[#1b5644] font-semibold text-white"
-                        : "font-medium text-[#13211c] hover:bg-[#e7ede8]"
+                        ? "bg-[#145374] font-semibold text-white"
+                        : "font-medium text-[#102330] hover:bg-[#e5eef4]"
                     }`}
                   >
                     <span>{link.label}</span>
@@ -221,13 +220,13 @@ export default function Navbar() {
                 </li>
               );
             })}
-            <li className="pt-2 border-t border-[#c9d6ce]">
+            <li className="pt-2 border-t border-[#c4d6e2]">
               <a
                 href="https://wa.me/6281228358630?text=Halo%20Rakha,%20saya%20melihat%20portofolio%20Anda."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#1b5644] px-4 text-sm font-semibold text-white hover:bg-[#144335]"
+                className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#145374] px-4 text-sm font-semibold text-white hover:bg-[#0e3e58]"
               >
                 Hubungi via WhatsApp
               </a>
