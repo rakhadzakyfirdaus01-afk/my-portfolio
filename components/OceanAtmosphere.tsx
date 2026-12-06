@@ -1,12 +1,11 @@
 import { CSSProperties } from "react";
 
 /**
- * Minimalist Swimming Fish Silhouette (Siluet Ikan Laut Anggun)
- * Menggunakan pure CSS GPU transform animation untuk ekor & lintasan renang.
+ * Siluet Ikan Laut Hijau Pinus Dalam (Pure CSS GPU transform)
  */
 function MinimalistFish({
   size = 48,
-  accentColor = "#06b6d4",
+  accentColor = "#7ed4b8",
   swimSpeed = 0.8,
 }: {
   size?: number;
@@ -21,21 +20,20 @@ function MinimalistFish({
       }}
       className="relative select-none pointer-events-none"
     >
-      <svg viewBox="0 0 62 28" className="w-full h-full overflow-visible">
+      <svg viewBox="0 0 62 28" className="h-full w-full overflow-visible">
         <defs>
           <linearGradient id="fishBodyGrad" x1="100%" y1="50%" x2="0%" y2="50%">
-            <stop offset="0%" stopColor="#1e293b" />
-            <stop offset="40%" stopColor="#0f172a" />
-            <stop offset="100%" stopColor="#020617" />
+            <stop offset="0%" stopColor="#26473d" />
+            <stop offset="45%" stopColor="#18312a" />
+            <stop offset="100%" stopColor="#0d1c18" />
           </linearGradient>
 
           <linearGradient id="finGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={accentColor} stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#0f172a" stopOpacity="0.1" />
+            <stop offset="0%" stopColor={accentColor} stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#122621" stopOpacity="0.1" />
           </linearGradient>
         </defs>
 
-        {/* Sirip ekor meliuk (CSS GPU rotate) */}
         <g
           className="anim-fish-tail"
           style={{ "--swim-duration": `${swimSpeed}s` } as CSSProperties}
@@ -45,48 +43,46 @@ function MinimalistFish({
             fill="url(#finGrad)"
             stroke={accentColor}
             strokeWidth="0.6"
-            strokeOpacity="0.6"
+            strokeOpacity="0.5"
           />
           <path
             d="M 14 14 L 2 9 M 14 14 L 2 17"
             stroke={accentColor}
             strokeWidth="0.4"
-            strokeOpacity="0.4"
+            strokeOpacity="0.35"
             fill="none"
           />
         </g>
 
-        {/* Sirip punggung & dada */}
         <path
           d="M 32 8 C 26 4, 20 6, 18 9 C 24 9, 28 8.5, 32 8 Z"
           fill="url(#finGrad)"
           stroke={accentColor}
           strokeWidth="0.5"
-          strokeOpacity="0.4"
+          strokeOpacity="0.35"
         />
         <path
           d="M 38 18 C 33 22, 28 22, 26 19 C 30 18.5, 34 18, 38 18 Z"
           fill="url(#finGrad)"
           stroke={accentColor}
           strokeWidth="0.5"
-          strokeOpacity="0.3"
+          strokeOpacity="0.28"
         />
 
-        {/* Badan Ikan Streamline */}
         <g>
           <path
             d="M 14 14 C 20 7, 36 6, 48 11 C 53 12.5, 58 14, 58 14 C 58 14, 53 16, 48 17.5 C 36 22, 20 21, 14 14 Z"
             fill="url(#fishBodyGrad)"
-            stroke="#38bdf8"
-            strokeWidth="0.6"
-            strokeOpacity="0.55"
+            stroke="#7ed4b8"
+            strokeWidth="0.55"
+            strokeOpacity="0.45"
           />
-          <circle cx="51" cy="13" r="0.8" fill={accentColor} opacity="0.85" />
+          <circle cx="51" cy="13" r="0.8" fill={accentColor} opacity="0.8" />
           <path
             d="M 24 12 C 32 10.5, 40 11, 46 13"
             stroke={accentColor}
             strokeWidth="0.4"
-            strokeOpacity="0.3"
+            strokeOpacity="0.28"
             fill="none"
           />
         </g>
@@ -96,7 +92,7 @@ function MinimalistFish({
 }
 
 /**
- * Siluet Pari Manta Minimalis (Manta Ray Meluncur)
+ * Siluet Pari Manta Matte (Manta Ray Meluncur)
  */
 function MinimalistManta({ size = 76 }: { size?: number }) {
   return (
@@ -107,29 +103,29 @@ function MinimalistManta({ size = 76 }: { size?: number }) {
       }}
       className="relative select-none pointer-events-none"
     >
-      <svg viewBox="0 0 68 44" className="w-full h-full overflow-visible">
+      <svg viewBox="0 0 68 44" className="h-full w-full overflow-visible">
         <defs>
           <linearGradient id="mantaGrad" x1="100%" y1="50%" x2="0%" y2="50%">
-            <stop offset="0%" stopColor="#0f172a" />
-            <stop offset="60%" stopColor="#082f49" />
-            <stop offset="100%" stopColor="#020617" />
+            <stop offset="0%" stopColor="#1c3830" />
+            <stop offset="60%" stopColor="#122721" />
+            <stop offset="100%" stopColor="#0a1613" />
           </linearGradient>
         </defs>
 
         <path
           d="M 18 22 C 10 22, 2 24, 0 26"
-          stroke="#06b6d4"
-          strokeWidth="0.8"
-          strokeOpacity="0.5"
+          stroke="#7ed4b8"
+          strokeWidth="0.75"
+          strokeOpacity="0.45"
           fill="none"
         />
 
         <path
           d="M 64 22 C 54 12, 38 4, 28 2 C 30 14, 24 20, 18 22 C 24 24, 30 30, 28 42 C 38 40, 54 32, 64 22 Z"
           fill="url(#mantaGrad)"
-          stroke="#06b6d4"
-          strokeWidth="0.75"
-          strokeOpacity="0.4"
+          stroke="#7ed4b8"
+          strokeWidth="0.7"
+          strokeOpacity="0.38"
           className="anim-manta-wing"
         />
       </svg>
@@ -138,7 +134,7 @@ function MinimalistManta({ size = 76 }: { size?: number }) {
 }
 
 /**
- * Gelembung Mikro Naik (Rising Underwater Bubbles - Pure CSS, Zero backdrop-blur)
+ * Gelembung Udara Mikro Naik (Tanpa neon glow)
  */
 function RisingBubbles() {
   const bubbles = [
@@ -155,7 +151,7 @@ function RisingBubbles() {
       {bubbles.map((b) => (
         <div
           key={b.id}
-          className="anim-bubble-rise absolute rounded-full border border-cyan-300/25 bg-cyan-400/10"
+          className="anim-bubble-rise absolute rounded-full border border-[#7ed4b8]/25 bg-[#7ed4b8]/10"
           style={
             {
               left: b.left,
@@ -173,45 +169,35 @@ function RisingBubbles() {
 }
 
 /**
- * The Deep Ocean Atmosphere (Alam Samudra / Laut Dalam)
- * Diposisikan di z-0 (background sejati) di bawah konten teks (z-10)
- * agar ikan dan gelembung tidak pernah menutupi tulisan atau tombol.
+ * Alam Samudra Hijau Pinus Gelap (Matte Deep Pine-Sea Atmosphere)
  */
 export default function OceanAtmosphere() {
   return (
-    <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-75">
-      {/* 1. UNDERWATER CAUSTIC AMBIENT GLOW (Static Radial Gradient - Zero Blur Cost) */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 55% 45% at 25% 35%, rgba(6,182,212,0.10), transparent 70%), radial-gradient(ellipse 50% 45% at 75% 75%, rgba(37,99,235,0.10), transparent 70%)",
-        }}
-      />
-
-      {/* 2. GELEMBUNG UDARA MIKRO (Desktop Only) */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-75"
+    >
       <RisingBubbles />
 
-      {/* 3. KAWANAN IKAN (Pure CSS GPU Animation) */}
       <div
         className="anim-fish-ltr absolute top-[18%] left-0"
         style={{ "--fish-duration": "26s" } as CSSProperties}
       >
-        <MinimalistFish size={48} accentColor="#06b6d4" swimSpeed={0.75} />
+        <MinimalistFish size={48} accentColor="#7ed4b8" swimSpeed={0.75} />
       </div>
 
       <div
         className="anim-fish-ltr absolute top-[24%] left-0"
         style={{ "--fish-duration": "28s", animationDelay: "-4s" } as CSSProperties}
       >
-        <MinimalistFish size={40} accentColor="#38bdf8" swimSpeed={0.7} />
+        <MinimalistFish size={40} accentColor="#95d8c2" swimSpeed={0.7} />
       </div>
 
       <div
         className="hidden sm:block anim-fish-ltr absolute top-[62%] left-0 opacity-75"
         style={{ "--fish-duration": "32s", animationDelay: "-10s" } as CSSProperties}
       >
-        <MinimalistFish size={42} accentColor="#2dd4bf" swimSpeed={0.8} />
+        <MinimalistFish size={42} accentColor="#6bbda3" swimSpeed={0.8} />
       </div>
 
       <div
@@ -219,12 +205,12 @@ export default function OceanAtmosphere() {
         style={{ "--fish-duration": "34s", animationDelay: "-14s" } as CSSProperties}
       >
         <div style={{ transform: "scaleX(-1)" }}>
-          <MinimalistFish size={44} accentColor="#0ea5e9" swimSpeed={0.85} />
+          <MinimalistFish size={44} accentColor="#7ed4b8" swimSpeed={0.85} />
         </div>
       </div>
 
       <div
-        className="hidden sm:block anim-fish-ltr absolute top-[88%] left-0 opacity-45"
+        className="hidden sm:block anim-fish-ltr absolute top-[88%] left-0 opacity-50"
         style={{ "--fish-duration": "42s", animationDelay: "-18s" } as CSSProperties}
       >
         <MinimalistManta size={76} />

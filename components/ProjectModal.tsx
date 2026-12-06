@@ -1,22 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   X,
   ExternalLink,
-  Globe,
   BookOpen,
   Eye,
-  Building2,
-  Calendar,
-  UserCheck,
-  Target,
-  AlertCircle,
   CheckCircle2,
-  Wrench,
-  Layers,
-  Sparkles,
 } from "lucide-react";
 import { Project } from "@/data/projects";
 
@@ -35,6 +26,8 @@ export default function ProjectModal({
   onTabChange,
   onClose,
 }: ProjectModalProps) {
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+
   useEffect(() => {
     if (!project) return;
 
@@ -55,6 +48,7 @@ export default function ProjectModal({
   if (!project || typeof document === "undefined") return null;
 
   const { caseStudy } = project;
+  const isIframeLoaded = loadedUrl === project.liveUrl;
 
   return createPortal(
     <div
@@ -65,27 +59,22 @@ export default function ProjectModal({
       onClick={onClose}
     >
       <div
-        className="flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-sky-900/60 bg-[#081324] shadow-2xl"
+        className="flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#294840] bg-[#112420] text-[#eff5f2]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Modal */}
-        <div className="border-b border-zinc-800/90 bg-[#050d1a] px-4 py-3 sm:px-6">
+        <div className="border-b border-[#294840] bg-[#0d1c19] px-4 py-3 sm:px-6">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-500/25 bg-sky-500/10 text-sky-400">
-                {activeTab === "case-study" ? <BookOpen size={17} /> : <Globe size={17} />}
-              </div>
-              <div className="min-w-0">
-                <h3
-                  id="project-modal-title"
-                  className="truncate text-sm font-bold text-white sm:text-base"
-                >
-                  {project.title}
-                </h3>
-                <p className="hidden truncate text-xs text-zinc-400 sm:block font-mono">
-                  {project.liveUrl}
-                </p>
-              </div>
+            <div className="min-w-0">
+              <h3
+                id="project-modal-title"
+                className="truncate text-sm font-bold text-[#eff5f2] sm:text-base"
+              >
+                {project.title}
+              </h3>
+              <p className="hidden truncate font-mono text-xs text-[#b2c8bf] sm:block">
+                {project.liveUrl}
+              </p>
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
@@ -93,20 +82,20 @@ export default function ProjectModal({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-sky-500"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#1f634e] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#1b5644]"
               >
                 <span className="hidden sm:inline">Buka Tab Baru</span>
                 <span className="sm:hidden">Buka</span>
-                <ExternalLink size={12} />
+                <ExternalLink size={13} aria-hidden="true" />
               </a>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
-                aria-label="Tutup modal"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#537b6e] bg-[#172e29] text-[#eff5f2] transition-colors hover:bg-[#224039]"
+                aria-label="Tutup modal proyek"
               >
-                <X size={18} />
+                <X size={18} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -118,13 +107,13 @@ export default function ProjectModal({
               role="tab"
               aria-selected={activeTab === "case-study"}
               onClick={() => onTabChange("case-study")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors ${
                 activeTab === "case-study"
-                  ? "bg-sky-600 text-white shadow-sm shadow-sky-600/30"
-                  : "border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-zinc-700 hover:text-white"
+                  ? "bg-[#7ed4b8] text-[#0d1c19]"
+                  : "border border-[#537b6e] bg-[#172e29] text-[#eff5f2] hover:bg-[#224039]"
               }`}
             >
-              <BookOpen size={13} />
+              <BookOpen size={14} aria-hidden="true" />
               <span>Studi Kasus</span>
             </button>
 
@@ -133,137 +122,120 @@ export default function ProjectModal({
               role="tab"
               aria-selected={activeTab === "preview"}
               onClick={() => onTabChange("preview")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors ${
                 activeTab === "preview"
-                  ? "bg-sky-600 text-white shadow-sm shadow-sky-600/30"
-                  : "border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-zinc-700 hover:text-white"
+                  ? "bg-[#7ed4b8] text-[#0d1c19]"
+                  : "border border-[#537b6e] bg-[#172e29] text-[#eff5f2] hover:bg-[#224039]"
               }`}
             >
-              <Eye size={13} />
+              <Eye size={14} aria-hidden="true" />
               <span>Live Preview</span>
             </button>
           </div>
         </div>
 
-        {/* Body Content */}
+        {/* Isi Modal */}
         {activeTab === "case-study" ? (
           <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-7 sm:py-6 space-y-6">
-            {/* Ringkasan Meta Proyek / Magang */}
-            <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/70 p-4">
-                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-sky-400">
-                  <Building2 size={13} />
-                  <span>Perusahaan</span>
-                </div>
-                <div className="mt-1.5 text-sm font-bold text-white">
+            {/* Ringkasan Meta Magang */}
+            <dl className="grid gap-3 border-b border-[#294840] pb-5 sm:grid-cols-3">
+              <div className="rounded-lg border border-[#294840] bg-[#172e29] p-4">
+                <dt className="font-mono text-xs text-[#7ed4b8]">Perusahaan</dt>
+                <dd className="mt-1 text-sm font-bold text-[#eff5f2]">
                   {caseStudy.company}
-                </div>
+                </dd>
               </div>
 
-              <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/70 p-4">
-                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-cyan-400">
-                  <UserCheck size={13} />
-                  <span>Peran</span>
-                </div>
-                <div className="mt-1.5 text-sm font-bold text-white">
+              <div className="rounded-lg border border-[#294840] bg-[#172e29] p-4">
+                <dt className="font-mono text-xs text-[#7ed4b8]">Peran</dt>
+                <dd className="mt-1 text-sm font-bold text-[#eff5f2]">
                   {caseStudy.role}
-                </div>
+                </dd>
               </div>
 
-              <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/70 p-4">
-                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-blue-400">
-                  <Calendar size={13} />
-                  <span>Periode</span>
-                </div>
-                <div className="mt-1.5 text-sm font-bold text-white">
+              <div className="rounded-lg border border-[#294840] bg-[#172e29] p-4">
+                <dt className="font-mono text-xs text-[#7ed4b8]">Periode</dt>
+                <dd className="mt-1 text-sm font-bold text-[#eff5f2]">
                   {caseStudy.period}
-                </div>
+                </dd>
               </div>
-            </div>
+            </dl>
 
-            {/* 1. Masalah & Tujuan */}
+            {/* 1. Latar Belakang & Tujuan */}
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
-                  <AlertCircle size={15} />
-                  <span>Latar Belakang & Masalah</span>
-                </div>
-                <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-zinc-300">
+              <div className="rounded-xl border border-[#294840] bg-[#172e29] p-5">
+                <h4 className="text-sm font-bold text-[#eff5f2]">
+                  Latar Belakang dan Masalah
+                </h4>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#b2c8bf]">
                   {caseStudy.problem}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400">
-                  <Target size={15} />
-                  <span>Tujuan Proyek</span>
-                </div>
-                <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-zinc-300">
+              <div className="rounded-xl border border-[#294840] bg-[#172e29] p-5">
+                <h4 className="text-sm font-bold text-[#eff5f2]">
+                  Tujuan Proyek
+                </h4>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#b2c8bf]">
                   {caseStudy.goal}
                 </p>
               </div>
             </div>
 
-            {/* 2. Kegiatan yang Dikerjakan Selama Magang */}
-            <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400">
-                <CheckCircle2 size={15} />
-                <span>Kegiatan yang Dikerjakan</span>
-              </div>
-              <ul className="mt-3 space-y-2.5">
+            {/* 2. Kegiatan yang Dikerjakan */}
+            <div className="rounded-xl border border-[#294840] bg-[#172e29] p-5">
+              <h4 className="text-sm font-bold text-[#eff5f2]">
+                Kegiatan yang Dikerjakan Selama Magang
+              </h4>
+              <ol className="mt-3.5 space-y-2.5">
                 {caseStudy.activities.map((activity, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-zinc-200"
+                    className="flex items-start gap-3 text-sm leading-relaxed text-[#eff5f2]"
                   >
-                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 font-mono text-[10px] font-bold text-cyan-300">
-                      {idx + 1}
+                    <span className="mt-0.5 font-mono text-xs font-semibold text-[#7ed4b8] shrink-0">
+                      0{idx + 1}.
                     </span>
                     <span>{activity}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
 
             {/* 3. Alur Kerja Sistem */}
-            <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400">
-                <Layers size={15} />
-                <span>Alur Kerja Sistem</span>
-              </div>
-              <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="rounded-xl border border-[#294840] bg-[#172e29] p-5">
+              <h4 className="text-sm font-bold text-[#eff5f2]">
+                Alur Kerja Sistem
+              </h4>
+              <ol className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {caseStudy.workflowSteps.map((step, idx) => (
-                  <div
+                  <li
                     key={idx}
-                    className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3.5"
+                    className="rounded-lg border border-[#294840] bg-[#0d1c19] p-3.5"
                   >
-                    <div className="font-mono text-[11px] font-bold text-sky-400">
-                      TAHAP 0{idx + 1}
+                    <div className="font-mono text-xs font-semibold text-[#7ed4b8]">
+                      Tahap 0{idx + 1}
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#b2c8bf]">
                       {step}
                     </p>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
 
             {/* 4. Tantangan Teknis & Solusi */}
-            <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400">
-                <Wrench size={15} />
-                <span>Tantangan Teknis & Solusi</span>
-              </div>
-              <div className="mt-3.5 grid gap-3 md:grid-cols-3">
+            <div className="rounded-xl border border-[#294840] bg-[#172e29] p-5">
+              <h4 className="text-sm font-bold text-[#eff5f2]">
+                Tantangan Teknis dan Solusi
+              </h4>
+              <div className="mt-3.5 divide-y divide-[#294840] border-t border-[#294840]">
                 {caseStudy.challenges.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-zinc-800 bg-zinc-950/75 p-4"
-                  >
-                    <h4 className="text-xs sm:text-sm font-bold text-white">
+                  <div key={idx} className="py-3.5 first:pt-3.5 last:pb-0">
+                    <h5 className="text-sm font-semibold text-[#eff5f2]">
                       {item.title}
-                    </h4>
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                    </h5>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#b2c8bf]">
                       {item.detail}
                     </p>
                   </div>
@@ -271,13 +243,13 @@ export default function ProjectModal({
               </div>
             </div>
 
-            {/* 5. Hasil & Aksi Cepat */}
-            <div className="rounded-2xl border border-sky-500/25 bg-sky-950/25 p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-300">
-                <Sparkles size={15} />
-                <span>Hasil Akhir & Teknologi</span>
+            {/* 5. Hasil Akhir */}
+            <div className="rounded-xl border border-[#537b6e] bg-[#172e29] p-5">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#7ed4b8]">
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span>Hasil Akhir dan Teknologi</span>
               </div>
-              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-200">
+              <p className="mt-2 text-sm leading-relaxed text-[#eff5f2]">
                 {caseStudy.outcome}
               </p>
 
@@ -285,41 +257,66 @@ export default function ProjectModal({
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-sky-500/30 bg-sky-950/60 px-3 py-1 text-xs font-medium text-sky-200"
+                    className="rounded-md border border-[#294840] bg-[#0d1c19] px-2.5 py-1 text-xs font-medium text-[#b2c8bf]"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3 pt-4 border-t border-sky-900/40">
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#294840] pt-4">
                 <button
                   type="button"
                   onClick={() => onTabChange("preview")}
-                  className="inline-flex items-center gap-2 rounded-full bg-sky-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-500"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#7ed4b8] px-4 py-2 text-xs font-semibold text-[#0d1c19] transition-colors hover:bg-[#95dec6]"
                 >
-                  <Eye size={14} />
+                  <Eye size={14} aria-hidden="true" />
                   <span>Coba Live Preview</span>
                 </button>
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:border-sky-500/50 hover:text-white"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#537b6e] bg-[#0d1c19] px-4 py-2 text-xs font-semibold text-[#eff5f2] transition-colors hover:bg-[#1e3a33]"
                 >
                   <span>Kunjungi Website</span>
-                  <ExternalLink size={13} />
+                  <ExternalLink size={13} aria-hidden="true" />
                 </a>
               </div>
             </div>
           </div>
         ) : (
-          /* Iframe View */
-          <div className="relative flex-1 bg-black">
+          /* Iframe Live Preview dengan Loading State Jelas (R-27) */
+          <div className="relative flex-1 bg-[#0b1714]">
+            {!isIframeLoaded && (
+              <div
+                role="status"
+                className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0d1c19] p-6 text-center"
+              >
+                <p className="text-sm font-semibold text-[#eff5f2]">
+                  Memuat pratinjau langsung {project.title}...
+                </p>
+                <p className="text-xs text-[#b2c8bf]">
+                  Jika pratinjau membutuhkan waktu lama, buka langsung di tab baru.
+                </p>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1f634e] px-4 text-xs font-semibold text-white hover:bg-[#1b5644]"
+                >
+                  <span>Buka Tab Baru</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              </div>
+            )}
             <iframe
               src={project.liveUrl}
               title={project.title}
-              className="h-full w-full border-0"
+              width={1280}
+              height={800}
+              onLoad={() => setLoadedUrl(project.liveUrl)}
+              className="h-full w-full border-0 bg-white"
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             />
           </div>

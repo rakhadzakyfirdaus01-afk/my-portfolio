@@ -1,124 +1,175 @@
 "use client";
 
 import { useState } from "react";
-import { Globe, Layout, Database } from "lucide-react";
+
+const FOLDERS = [
+  {
+    id: "client-web",
+    title: "Aplikasi Web Klien",
+    count: "1 Proyek",
+    description:
+      "Aplikasi web produksi yang dipakai langsung oleh klien dan terhubung ke database cloud.",
+    items: [
+      {
+        name: "PT DNA Client Experience Survey",
+        desc: "Web survei klien 5 tahap dengan unggah foto dan Supabase untuk PT DNA Jaya Group.",
+      },
+    ],
+  },
+  {
+    id: "frontend",
+    title: "Pengembangan Frontend",
+    count: "4 Teknologi",
+    description:
+      "Pembangunan antarmuka web responsif dari HTML/CSS/JavaScript dasar hingga Next.js dan TypeScript.",
+    items: [
+      {
+        name: "HTML5, CSS3, dan JavaScript",
+        desc: "Fondasi halaman survei klien dan dashboard admin internal.",
+      },
+      {
+        name: "Next.js 16 dan React 19",
+        desc: "Arsitektur komponen terstruktur dan routing modern.",
+      },
+      {
+        name: "Tailwind CSS dan Tata Letak Responsif",
+        desc: "Keterbacaan rapi di layar ponsel, tablet, hingga desktop.",
+      },
+    ],
+  },
+  {
+    id: "database-cloud",
+    title: "Database dan Cloud",
+    count: "3 Teknologi",
+    description:
+      "Pengaturan skema tabel, koneksi basis data relasional, dan deployment publik yang stabil.",
+    items: [
+      {
+        name: "Supabase PostgreSQL",
+        desc: "Konfigurasi tabel, relasi data survei, dan sinkronisasi real-time.",
+      },
+      {
+        name: "Prisma ORM dan MySQL",
+        desc: "Pemetaan data relasional untuk aplikasi backend Node.js.",
+      },
+      {
+        name: "Vercel Deployment",
+        desc: "Publikasi otomatis dari repositori GitHub ke domain online.",
+      },
+    ],
+  },
+];
 
 export default function Folders() {
-  const [hoveredFolder, setHoveredFolder] = useState<number | null>(null);
-
-  const folders = [
-    {
-      title: "Client Web Platform",
-      count: "1 Proyek",
-      icon: Globe,
-      color: "border-sky-500/30 text-sky-400 bg-sky-500/10",
-      description: "Aplikasi web produksi interaktif berbasis arsitektur modern dan integrasi database cloud.",
-      items: [
-        { name: "PT DNA Client Survey", desc: "Web survei klien & Supabase — PT DNA Jaya Group" },
-      ],
-    },
-    {
-      title: "Frontend Engineering",
-      count: "4 Stack",
-      icon: Layout,
-      color: "border-blue-500/30 text-blue-400 bg-blue-500/10",
-      description: "Arsitektur antarmuka modern yang cepat, interaktif, responsif, dan elegan.",
-      items: [
-        { name: "Next.js 16 & React 19", desc: "Server components & client hydration" },
-        { name: "Tailwind CSS & Motion", desc: "Clean typography & crisp UI animation" },
-      ],
-    },
-    {
-      title: "Database & Cloud",
-      count: "3 Teknologi",
-      icon: Database,
-      color: "border-cyan-500/30 text-cyan-400 bg-cyan-500/10",
-      description: "Pengelolaan alur data relasional dengan Row-Level Security dan deployment cloud.",
-      items: [
-        { name: "Supabase PostgreSQL", desc: "RLS Policies & Custom PL/pgSQL Triggers" },
-        { name: "Prisma ORM & MySQL", desc: "Schema migrations & relational mapping" },
-        { name: "Vercel Continuous Deploy", desc: "Automated continuous cloud deployment" },
-      ],
-    },
-  ];
+  const [activeId, setActiveId] = useState(FOLDERS[0].id);
+  const activeFolder = FOLDERS.find((f) => f.id === activeId) ?? FOLDERS[0];
 
   return (
-    <section className="py-24 border-t border-zinc-800/80 bg-transparent">
-      <div className="mx-auto max-w-6xl px-6">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">
-            SHOWCASE VAULT
-          </span>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-white">
+    <section className="border-t border-[#c9d6ce] bg-[#e7ede8]/55 py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs font-medium text-[#1b5644]">
+            03 / Kategori Kerja
+          </p>
+          <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#13211c] sm:text-4xl">
             Kategori Portofolio
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-zinc-400">
-            Arahkan kursor ke folder untuk melihat dokumen dan stack di dalamnya.
+          <p className="mt-2.5 text-sm sm:text-base text-[#3e524a]">
+            Pilih kategori untuk melihat daftar pekerjaan dan teknologi di dalamnya.
           </p>
         </div>
 
-        {/* 3 Folders Grid */}
-        <div className="grid gap-8 md:grid-cols-3">
-          {folders.map((folder, idx) => {
-            const Icon = folder.icon;
-            const isHovered = hoveredFolder === idx;
-            return (
-              <div
-                key={folder.title}
-                onMouseEnter={() => setHoveredFolder(idx)}
-                onMouseLeave={() => setHoveredFolder(null)}
-                className="group relative cursor-pointer rounded-3xl border border-zinc-800 bg-zinc-900/75 p-6 flex flex-col justify-between transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-1.5 hover:border-sky-500/50 hover:bg-zinc-900 hover:shadow-2xl hover:shadow-sky-500/10"
-              >
-                <div>
-                  {/* Folder Tab Header */}
-                  <div className="flex items-center justify-between">
-                    <div
-                      className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${folder.color} shadow-sm transition-transform duration-200 ${
-                        isHovered ? "scale-110 -rotate-3" : ""
+        {/* Tata Letak Direktori 2-Panel (Aksesibel lewat klik, sentuh, maupun keyboard) */}
+        <div className="mt-8 grid gap-6 lg:grid-cols-12">
+          <div
+            className="space-y-2.5 lg:col-span-5"
+            role="tablist"
+            aria-label="Kategori portofolio"
+          >
+            {FOLDERS.map((folder, index) => {
+              const isSelected = folder.id === activeId;
+              return (
+                <button
+                  key={folder.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-controls={`folder-panel-${folder.id}`}
+                  id={`folder-tab-${folder.id}`}
+                  onClick={() => setActiveId(folder.id)}
+                  className={`flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-colors ${
+                    isSelected
+                      ? "border-[#1b5644] bg-[#1b5644] text-white"
+                      : "border-[#c9d6ce] bg-white text-[#13211c] hover:border-[#6b8579] hover:bg-[#f3f6f3]"
+                  }`}
+                >
+                  <div className="flex items-baseline gap-3 min-w-0">
+                    <span
+                      className={`font-mono text-xs shrink-0 ${
+                        isSelected ? "text-[#eef6f2]" : "text-[#3e524a]"
                       }`}
                     >
-                      <Icon size={22} />
-                    </div>
-                    <span className="rounded-full border border-zinc-700 bg-zinc-800/80 px-3 py-1 text-[11px] font-mono text-zinc-300 group-hover:border-sky-500/30 group-hover:text-sky-400 transition-colors">
-                      {folder.count}
+                      0{index + 1}
+                    </span>
+                    <span className="truncate text-sm font-bold">
+                      {folder.title}
                     </span>
                   </div>
+                  <span
+                    className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-xs ${
+                      isSelected
+                        ? "bg-white/15 text-white"
+                        : "bg-[#e7ede8] text-[#3e524a]"
+                    }`}
+                  >
+                    {folder.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-                  <h3 className="mt-5 text-lg font-bold text-white group-hover:text-sky-300 transition-colors">
-                    {folder.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                    {folder.description}
+          {/* Panel Isi Folder Aktif */}
+          <div
+            id={`folder-panel-${activeFolder.id}`}
+            role="tabpanel"
+            aria-labelledby={`folder-tab-${activeFolder.id}`}
+            className="rounded-xl border border-[#c9d6ce] bg-white p-6 lg:col-span-7"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e7ede8] pb-4">
+              <h3 className="text-xl font-bold text-[#13211c]">
+                {activeFolder.title}
+              </h3>
+              <span className="font-mono text-xs text-[#1b5644]">
+                {activeFolder.count}
+              </span>
+            </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-[#3e524a]">
+              {activeFolder.description}
+            </p>
+
+            <ol className="mt-5 divide-y divide-[#e7ede8] border-t border-[#e7ede8]">
+              {activeFolder.items.map((item, i) => (
+                <li
+                  key={item.name}
+                  className="grid gap-1 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                >
+                  <div className="flex items-baseline gap-2.5 sm:col-span-5">
+                    <span className="font-mono text-xs font-semibold text-[#1b5644]">
+                      0{i + 1}
+                    </span>
+                    <span className="text-sm font-bold text-[#13211c]">
+                      {item.name}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#3e524a] sm:col-span-7">
+                    {item.desc}
                   </p>
-                </div>
-
-                {/* Tactile Stack Cards */}
-                <div className="mt-8 space-y-2.5 pt-4 border-t border-zinc-800/80">
-                  {folder.items.map((item, i) => (
-                    <div
-                      key={i}
-                      style={{
-                        transform: isHovered
-                          ? `translateY(${-(i + 1) * 3}px) rotate(${i % 2 === 0 ? -1 : 1}deg)`
-                          : "translateY(0px) rotate(0deg)",
-                        borderColor: isHovered ? "rgba(56, 189, 248, 0.4)" : "rgba(39, 39, 42, 1)",
-                      }}
-                      className="rounded-xl border bg-zinc-950/80 p-3 shadow-md transition-[transform,border-color] duration-200"
-                    >
-                      <div className="text-xs font-semibold text-zinc-200 flex items-center justify-between">
-                        <span>{item.name}</span>
-                        <span className="text-[10px] text-sky-400 font-mono">0{i + 1}</span>
-                      </div>
-                      <div className="text-[11px] text-zinc-400 truncate mt-1">
-                        {item.desc}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

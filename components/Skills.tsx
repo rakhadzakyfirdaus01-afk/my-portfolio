@@ -1,7 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Code2, Server, Wrench } from "lucide-react";
+
+const SKILL_GROUPS = [
+  {
+    category: "Frontend",
+    description:
+      "Membangun antarmuka responsif, rapi, dan interaktif untuk perangkat desktop maupun mobile.",
+    skills: ["HTML5 & CSS3", "JavaScript", "Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    category: "Backend dan Database",
+    description:
+      "Mengatur skema tabel, integrasi API, dan penyimpanan data relasional untuk aplikasi web.",
+    skills: ["Supabase PostgreSQL", "Node.js", "REST API", "Prisma ORM", "MySQL"],
+  },
+  {
+    category: "Alat dan Alur Kerja",
+    description:
+      "Pengelolaan versi kode, perbaikan tampilan antarmuka, dan deployment web ke cloud.",
+    skills: ["Git & GitHub", "Vercel Deployment", "Responsive Design", "UI/UX Refinement", "API Integration"],
+  },
+];
 
 export default function Skills() {
   const [eatenCount, setEatenCount] = useState(0);
@@ -23,101 +43,88 @@ export default function Skills() {
     );
   };
 
-  const skillGroups = [
-    {
-      category: "Frontend Architecture",
-      icon: Code2,
-      description: "Pengembangan antarmuka yang responsif, interaktif, dan optimal di berbagai perangkat.",
-      skills: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "HTML5 & CSS3"],
-    },
-    {
-      category: "Backend & Database",
-      icon: Server,
-      description: "Arsitektur server terstruktur, integrasi REST API, dan perancangan database relasional.",
-      skills: ["Node.js", "RESTful API", "Prisma ORM", "MySQL", "Supabase PostgreSQL"],
-    },
-    {
-      category: "AI, Tools & Workflow",
-      icon: Wrench,
-      description: "Peralatan integrasi kecerdasan buatan, kontrol versi Git, dan otomasi deployment cloud.",
-      skills: ["Google Gemini API", "Git & GitHub", "Vercel Deployment", "Responsive Design", "API Integration"],
-    },
-  ];
-
   return (
     <section
       id="keahlian"
-      className="relative z-10 scroll-mt-24 py-24 border-t border-zinc-800/80 bg-transparent"
+      className="relative z-10 scroll-mt-20 py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
-        {/* Section Header */}
-        <div className="text-center mb-14">
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
-            TECHNICAL CAPABILITIES
-          </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Teknologi & Keahlian
-          </h2>
-          <p className="mt-2 text-sm text-zinc-400 max-w-xl mx-auto">
-            Kumpulan bahasa pemrograman, framework, dan peralatan yang biasa saya gunakan dalam membangun produk digital.
-          </p>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Kolom Kiri: Judul & Kontrol Interaktif Megalodon */}
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs font-medium text-[#7ed4b8]">
+              05 / Keahlian
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#eff5f2] sm:text-4xl">
+              Teknologi dan Keahlian
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#b2c8bf]">
+              Bahasa pemrograman, framework, dan perangkat kerja yang saya pakai sehari-hari. Klik label keahlian atau area laut di sekitar bagian ini untuk memberi makan Megalodon.
+            </p>
 
-          {/* Tombol Interaktif Megalodon */}
-          <div className="mt-5 flex justify-center">
-            <button
-              type="button"
-              onClick={(e) => feedMegalodon(undefined, e.clientX, e.clientY)}
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-[#041529]/90 px-4 py-1.5 text-xs font-medium text-cyan-300 shadow-md transition-[transform,border-color,background-color] duration-200 hover:scale-[1.04] active:scale-[0.96] hover:border-cyan-400 hover:bg-[#07203d]"
-              title="Klik tombol atau klik area laut untuk memberi makan huruf kecil ke Megalodon"
-            >
-              <span>🦈 Beri Makan Megalodon</span>
-              <span className="rounded-full bg-cyan-500/20 px-2 py-0.5 font-mono text-[11px] text-cyan-200">
-                {eatenCount}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* 3 Columns */}
-        <div className="grid gap-8 md:grid-cols-3">
-          {skillGroups.map((group) => {
-            const Icon = group.icon;
-            return (
-              <div
-                key={group.category}
-                className="flex flex-col justify-between rounded-3xl border border-zinc-800/90 bg-zinc-900/75 p-6 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-1.5 hover:border-zinc-700 hover:bg-zinc-900/90"
+            {/* Tombol Interaktif Megalodon (Tanpa emoji, pakai siluet sirip kecil & counter) */}
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={(e) => feedMegalodon(undefined, e.clientX, e.clientY)}
+                className="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg border border-[#537b6e] bg-[#172e29] px-4 py-2 text-xs font-semibold text-[#eff5f2] transition-colors hover:border-[#7ed4b8] hover:bg-[#1e3c35] active:bg-[#132924]"
+                title="Klik tombol atau klik area laut untuk memberi makan huruf kecil ke Megalodon"
               >
-                <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-600/10 border border-cyan-500/20 text-cyan-400">
-                    <Icon size={22} />
-                  </div>
+                <svg
+                  width="16"
+                  height="14"
+                  viewBox="0 0 18 14"
+                  fill="none"
+                  aria-hidden="true"
+                  className="text-[#7ed4b8]"
+                >
+                  <path
+                    d="M2 13 C 4 6, 9 2, 13 1 C 12 6, 13 10, 16 13 Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>Beri Makan Megalodon</span>
+                <span className="rounded bg-[#0d1c19] px-2 py-0.5 font-mono text-xs text-[#7ed4b8]">
+                  {eatenCount}
+                </span>
+              </button>
+            </div>
+          </div>
 
-                  <h3 className="mt-5 text-lg font-bold text-white">
+          {/* Kolom Kanan: Daftar Baris Bergaris (Berbeda ritme dengan bagian sebelumnya) */}
+          <div className="lg:col-span-8 divide-y divide-[#294840] border-y border-[#294840]">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.category} className="py-6 first:pt-2">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h3 className="text-lg font-bold text-[#eff5f2]">
                     {group.category}
                   </h3>
-
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                    {group.description}
-                  </p>
+                  <span className="font-mono text-xs text-[#b2c8bf]">
+                    {group.skills.length} item
+                  </span>
                 </div>
 
-                <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-zinc-800/80">
+                <p className="mt-1.5 text-sm text-[#b2c8bf]">
+                  {group.description}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <button
                       type="button"
                       key={skill}
                       onClick={(e) => feedMegalodon(skill, e.clientX, e.clientY)}
                       onMouseEnter={(e) => feedMegalodon(skill, e.clientX, e.clientY)}
-                      className="rounded-full border border-zinc-700/80 bg-zinc-800/80 px-3 py-1 text-xs font-medium text-zinc-200 transition-colors hover:border-cyan-500/50 hover:text-cyan-300 cursor-pointer"
-                      title={`Lempar huruf dari "${skill}" untuk Megalodon`}
+                      className="inline-flex min-h-[44px] items-center rounded-lg border border-[#537b6e] bg-[#172e29] px-3.5 py-2 text-xs font-medium text-[#eff5f2] transition-colors hover:border-[#7ed4b8] hover:bg-[#1e3c35] hover:text-[#7ed4b8] active:bg-[#0d1c19]"
+                      title={`Lempar huruf dari ${skill} untuk Megalodon`}
                     >
                       {skill}
                     </button>
                   ))}
                 </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

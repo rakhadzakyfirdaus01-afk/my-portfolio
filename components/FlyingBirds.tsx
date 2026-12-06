@@ -234,19 +234,19 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
       >
         <defs>
           <linearGradient id={`wingFar-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#334155" />
-            <stop offset="65%" stopColor="#1e293b" />
-            <stop offset="100%" stopColor="#0f172a" />
+            <stop offset="0%" stopColor="#3c5449" />
+            <stop offset="65%" stopColor="#263830" />
+            <stop offset="100%" stopColor="#16231d" />
           </linearGradient>
           <linearGradient id={`wingNear-${uid}`} x1="20%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stopColor="#94a3b8" />
-            <stop offset="45%" stopColor="#475569" />
-            <stop offset="100%" stopColor="#1e293b" />
+            <stop offset="0%" stopColor="#2c4138" />
+            <stop offset="50%" stopColor="#1c2c25" />
+            <stop offset="100%" stopColor="#121e19" />
           </linearGradient>
           <linearGradient id={`bodyGrad-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#64748b" />
-            <stop offset="50%" stopColor="#334155" />
-            <stop offset="100%" stopColor="#0f172a" />
+            <stop offset="0%" stopColor="#273b32" />
+            <stop offset="55%" stopColor="#182620" />
+            <stop offset="100%" stopColor="#111b17" />
           </linearGradient>
         </defs>
 
@@ -258,9 +258,9 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
           }}
           d={buildWingPath(11, -4.4, -5.5, -1.2, 0.35, 0.14, 0.04, 0.84)}
           fill={`url(#wingFar-${uid})`}
-          stroke="#38bdf8"
-          strokeWidth="0.7"
-          strokeOpacity="0.62"
+          stroke="#5c756a"
+          strokeWidth="0.6"
+          strokeOpacity="0.45"
           strokeLinejoin="round"
         />
 
@@ -274,14 +274,14 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
           <path
             d="M -18 0.2 L -48 -5.0 L -31 1.8 L -47 8.8 L -18 3.6 Z"
             fill={`url(#bodyGrad-${uid})`}
-            stroke="#38bdf8"
-            strokeWidth="0.65"
-            strokeOpacity="0.72"
+            stroke="#5c756a"
+            strokeWidth="0.55"
+            strokeOpacity="0.55"
             strokeLinejoin="round"
           />
           <path
             d="M -19 1.8 L -31 1.8"
-            stroke="#7dd3fc"
+            stroke="#9fb3a8"
             strokeWidth="0.45"
             strokeOpacity="0.45"
           />
@@ -297,20 +297,20 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
           <path
             d="M -21 0.5 C -10 -3.2, 4 -4.5, 16 -3.8 C 20 -5.6, 25.5 -5.8, 28 -2.8 C 28.5 -0.8, 26.8 1.6, 23 2.8 C 15 5.8, 2 6.6, -11 4.8 C -16 4.1, -19.5 3.6, -21 2.8 Z"
             fill={`url(#bodyGrad-${uid})`}
-            stroke="#38bdf8"
-            strokeWidth="0.7"
-            strokeOpacity="0.82"
+            stroke="#4e665c"
+            strokeWidth="0.6"
+            strokeOpacity="0.55"
           />
-          {/* Kilau Dada & Perut Cerah Walet */}
+          {/* Dada Cerah Alami Burung Walet */}
           <path
             d="M -8 4.4 C 4 6.1, 16 5.3, 24.2 2.1 C 16.8 3.8, 5 4.2, -8 4.4 Z"
-            fill="#bae6fd"
-            fillOpacity="0.55"
+            fill="#e7ede8"
+            fillOpacity="0.88"
           />
           {/* Paruh Tajam Menghadap Arah Terbang */}
-          <path d="M 27.2 -3.3 L 34.0 -1.7 L 27.4 -0.4 Z" fill="#7dd3fc" />
+          <path d="M 27.2 -3.3 L 34.0 -1.7 L 27.4 -0.4 Z" fill="#3e524a" />
           {/* Kilau Mata */}
-          <circle cx="23.8" cy="-2.7" r="1.05" fill="#e0f2fe" />
+          <circle cx="23.8" cy="-2.7" r="1.05" fill="#f3f6f3" />
         </g>
 
         {/* 4. SAYAP DEPAN (NEAR WING - Terartikulasi 2-sendi) */}
@@ -321,9 +321,9 @@ const ArticulatedSwallowSvg = memo(function ArticulatedSwallowSvg({
           }}
           d={buildWingPath(8, -2.4, -9, 1.8, 0.28, 0.06, 0.04, 1.0)}
           fill={`url(#wingNear-${uid})`}
-          stroke="#7dd3fc"
-          strokeWidth="0.95"
-          strokeOpacity="0.92"
+          stroke="#6b8579"
+          strokeWidth="0.7"
+          strokeOpacity="0.65"
           strokeLinejoin="round"
         />
       </svg>
@@ -358,9 +358,9 @@ function MinimalistPerchedSwallow({
         <svg viewBox="0 0 46 40" className="w-full h-full overflow-visible">
           <defs>
             <linearGradient id="perchedSwallowGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-              <stop offset="0%" stopColor="#94a3b8" />
-              <stop offset="50%" stopColor="#475569" />
-              <stop offset="100%" stopColor="#1e293b" />
+              <stop offset="0%" stopColor="#354b41" />
+              <stop offset="50%" stopColor="#21322a" />
+              <stop offset="100%" stopColor="#13211c" />
             </linearGradient>
           </defs>
 
@@ -369,16 +369,16 @@ function MinimalistPerchedSwallow({
             <path
               d="M 24 25 L 38 38 L 31 35 L 34 40 L 22 28 Z"
               fill="url(#perchedSwallowGrad)"
-              stroke="#38bdf8"
-              strokeWidth="0.6"
-              strokeOpacity="0.72"
+              stroke="#5c756a"
+              strokeWidth="0.55"
+              strokeOpacity="0.6"
             />
           </g>
 
           {/* Kaki mungil mencengkeram ranting */}
           <path
             d="M 16 28 L 15 32.5 M 19 28 L 18 32.5"
-            stroke="#38bdf8"
+            stroke="#3e524a"
             strokeWidth="1"
             strokeLinecap="round"
           />
@@ -387,31 +387,31 @@ function MinimalistPerchedSwallow({
           <path
             d="M 15 14 C 20 13, 25 16, 27 21 C 29 25, 27 29, 24 32 C 21 31, 18 28, 16 23 C 14 19, 14 16, 15 14 Z"
             fill="url(#perchedSwallowGrad)"
-            stroke="#38bdf8"
-            strokeWidth="0.7"
-            strokeOpacity="0.82"
+            stroke="#5c756a"
+            strokeWidth="0.6"
+            strokeOpacity="0.65"
           />
 
           {/* Sayap tertutup rapi menyilang di punggung */}
           <path
             d="M 16 16 C 18 16, 27 21, 30 28 C 27 28.5, 22 27, 18 22 Z"
-            fill="#334155"
-            stroke="#7dd3fc"
-            strokeWidth="0.6"
-            strokeOpacity="0.75"
+            fill="#16241e"
+            stroke="#6b8579"
+            strokeWidth="0.55"
+            strokeOpacity="0.6"
           />
 
           {/* Kepala menoleh perlahan mengamati langit */}
           <g className="anim-perched-head">
             <path
               d="M 9 15 C 8 11, 11 8, 15 8 C 18 8, 20 10, 19 14 C 16 13, 12 13, 9 15 Z"
-              fill="#475569"
-              stroke="#7dd3fc"
-              strokeWidth="0.55"
-              strokeOpacity="0.85"
+              fill="#24382f"
+              stroke="#5c756a"
+              strokeWidth="0.5"
+              strokeOpacity="0.65"
             />
-            <path d="M 3.8 14 L 9 12.4 L 9 15.8 Z" fill="#7dd3fc" />
-            <circle cx="12.2" cy="11.4" r="0.8" fill="#e0f2fe" />
+            <path d="M 3.8 14 L 9 12.4 L 9 15.8 Z" fill="#3e524a" />
+            <circle cx="12.2" cy="11.4" r="0.8" fill="#f3f6f3" />
           </g>
         </svg>
       </div>
@@ -420,7 +420,7 @@ function MinimalistPerchedSwallow({
 }
 
 /**
- * Ranting Pohon Pojok Kanan Atas (Zen Corner Branch)
+ * Ranting Pohon Pojok Kanan Atas (Natural Olive-Pine Corner Branch)
  */
 function MinimalistCornerBranch({
   children,
@@ -428,20 +428,20 @@ function MinimalistCornerBranch({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="absolute top-0 right-0 pointer-events-none z-10 w-[160px] sm:w-[300px] aspect-[360/240] overflow-visible opacity-90">
+    <div className="absolute top-16 right-0 pointer-events-none z-10 w-[160px] sm:w-[300px] aspect-[360/240] overflow-visible opacity-90">
       <div className="anim-branch-sway w-full h-full relative">
         <svg viewBox="0 0 360 240" className="w-full h-full overflow-visible">
           <defs>
             <linearGradient id="zenBark" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#334155" />
-              <stop offset="60%" stopColor="#1e293b" />
-              <stop offset="100%" stopColor="#0f172a" />
+              <stop offset="0%" stopColor="#464037" />
+              <stop offset="60%" stopColor="#312e27" />
+              <stop offset="100%" stopColor="#1f1e1a" />
             </linearGradient>
 
             <linearGradient id="zenLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.5" />
-              <stop offset="70%" stopColor="#0284c7" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#0f172a" />
+              <stop offset="0%" stopColor="#2f6b56" stopOpacity="0.85" />
+              <stop offset="70%" stopColor="#1b5644" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#143a2e" />
             </linearGradient>
           </defs>
 
@@ -456,9 +456,9 @@ function MinimalistCornerBranch({
           <path
             d="M 205 82 C 170 92, 135 100, 85 106 C 132 107, 168 98, 198 87 Z"
             fill="url(#zenBark)"
-            stroke="#38bdf8"
+            stroke="#5a5247"
             strokeWidth="0.5"
-            strokeOpacity="0.4"
+            strokeOpacity="0.45"
           />
 
           <path
@@ -480,44 +480,44 @@ function MinimalistCornerBranch({
             <path
               d="M 170 14 C 160 7, 146 8, 138 16 C 148 19, 163 18, 170 14 Z"
               fill="url(#zenLeaf)"
-              stroke="#7dd3fc"
+              stroke="#1b5644"
               strokeWidth="0.5"
-              strokeOpacity="0.5"
+              strokeOpacity="0.55"
             />
             <path
               d="M 218 22 C 213 12, 202 10, 196 17 C 204 21, 213 22, 218 22 Z"
               fill="url(#zenLeaf)"
-              stroke="#7dd3fc"
+              stroke="#1b5644"
               strokeWidth="0.5"
-              strokeOpacity="0.4"
+              strokeOpacity="0.45"
             />
             <path
               d="M 85 106 C 75 100, 64 104, 58 113 C 69 115, 80 111, 85 106 Z"
               fill="url(#zenLeaf)"
-              stroke="#38bdf8"
+              stroke="#1b5644"
               strokeWidth="0.6"
               strokeOpacity="0.6"
             />
             <path
               d="M 142 96 C 137 87, 127 86, 122 93 C 130 96, 138 97, 142 96 Z"
               fill="url(#zenLeaf)"
-              stroke="#7dd3fc"
+              stroke="#1b5644"
               strokeWidth="0.5"
-              strokeOpacity="0.4"
+              strokeOpacity="0.45"
             />
             <path
               d="M 120 172 C 111 168, 100 173, 96 183 C 107 183, 116 178, 120 172 Z"
               fill="url(#zenLeaf)"
-              stroke="#38bdf8"
+              stroke="#1b5644"
               strokeWidth="0.5"
-              strokeOpacity="0.5"
+              strokeOpacity="0.55"
             />
             <path
               d="M 50 142 C 39 138, 28 145, 25 155 C 36 155, 46 150, 50 142 Z"
               fill="url(#zenLeaf)"
-              stroke="#7dd3fc"
+              stroke="#1b5644"
               strokeWidth="0.5"
-              strokeOpacity="0.5"
+              strokeOpacity="0.55"
             />
           </g>
         </svg>
@@ -550,14 +550,14 @@ const FLOCK_PRESETS: Array<{
     mobileVisible: true,
     dir: 1,
     depth: 0.92,
-    baseYRatio: 0.145,
-    opacity: 0.92,
+    baseYRatio: 0.175,
+    opacity: 0.85,
     startXRatio: 0.14,
     baseSpeed: 96,
     flapFreq: 3.45,
     thermalPhase: 0.4,
     thermalSpeed: 0.42,
-    thermalAmp: 32,
+    thermalAmp: 16,
     initialMode: "flap",
     initialTimer: 0.95,
   },
@@ -567,14 +567,14 @@ const FLOCK_PRESETS: Array<{
     mobileVisible: false,
     dir: 1,
     depth: 0.78,
-    baseYRatio: 0.195,
-    opacity: 0.84,
+    baseYRatio: 0.22,
+    opacity: 0.76,
     startXRatio: 0.03,
     baseSpeed: 88,
     flapFreq: 3.7,
     thermalPhase: 1.5,
     thermalSpeed: 0.39,
-    thermalAmp: 28,
+    thermalAmp: 15,
     initialMode: "glide",
     initialTimer: 1.1,
   },
@@ -584,14 +584,14 @@ const FLOCK_PRESETS: Array<{
     mobileVisible: false,
     dir: 1,
     depth: 0.52,
-    baseYRatio: 0.085,
-    opacity: 0.54,
+    baseYRatio: 0.16,
+    opacity: 0.48,
     startXRatio: 0.58,
     baseSpeed: 56,
     flapFreq: 2.95,
     thermalPhase: 2.6,
     thermalSpeed: 0.28,
-    thermalAmp: 18,
+    thermalAmp: 12,
     initialMode: "glide",
     initialTimer: 1.8,
   },
@@ -601,14 +601,14 @@ const FLOCK_PRESETS: Array<{
     mobileVisible: true,
     dir: -1,
     depth: 0.74,
-    baseYRatio: 0.24,
-    opacity: 0.82,
+    baseYRatio: 0.48,
+    opacity: 0.74,
     startXRatio: 0.78,
     baseSpeed: 84,
     flapFreq: 3.55,
     thermalPhase: 3.8,
     thermalSpeed: 0.36,
-    thermalAmp: 26,
+    thermalAmp: 18,
     initialMode: "flap",
     initialTimer: 1.15,
   },
@@ -618,8 +618,8 @@ const FLOCK_PRESETS: Array<{
     mobileVisible: false,
     dir: -1,
     depth: 0.46,
-    baseYRatio: 0.115,
-    opacity: 0.46,
+    baseYRatio: 0.19,
+    opacity: 0.42,
     startXRatio: 0.38,
     baseSpeed: 48,
     flapFreq: 2.85,
@@ -812,7 +812,7 @@ export default function FlyingBirds() {
     const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
 
-      if (!isVisible || document.hidden) {
+      if (!isVisible || document.hidden || document.documentElement.dataset.motion === "paused") {
         lastTime = now;
         return;
       }
@@ -1098,7 +1098,7 @@ export default function FlyingBirds() {
   return (
     <div
       ref={containerRef}
-      className="absolute top-0 left-0 right-0 h-[100vh] pointer-events-none z-0 overflow-hidden"
+      className="absolute top-0 left-0 right-0 h-[560px] pointer-events-none z-0 overflow-hidden"
     >
       {/* 1. RANTING POHON & BURUNG BERTENGGER INTERAKTIF */}
       <MinimalistCornerBranch>

@@ -1,20 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
+  --bg-mist: #f3f6f3;
+  --bg-mist-soft: #e7ede8;
+  --ink-primary: #13211c;
+  --ink-muted: #3e524a;
+  --accent-pine: #1b5644;
+  --accent-pine-hover: #144335;
+  --border-mist: #c9d6ce;
+  --bg-ocean: #112420;
+  --bg-ocean-deep: #0d1c19;
+  --surface-ocean: #172e29;
+  --border-ocean: #294840;
+  --ink-ocean: #eff5f2;
+  --ink-ocean-muted: #b2c8bf;
+  --accent-seafoam: #7ed4b8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-mist);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-plex-mono);
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @media (max-width: 768px), (pointer: coarse) {
@@ -24,38 +37,64 @@ html {
 }
 
 body {
-  background-color: #0c234a;
-  color: #f4f4f5;
-  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f3f6f3;
+  color: #13211c;
+  font-family: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #09090b;
-}
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+.font-display {
+  font-family: var(--font-fraunces), Georgia, Cambria, serif;
 }
 
-/* Subtle Carbon Grid / Dots */
-.carbon-pattern {
-  background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-                    radial-gradient(rgba(113, 113, 122, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
+/* Base layer interactive affordances & high-contrast keyboard focus (R-32, R-39) */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :where(a[href], button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid #1b5644;
+    outline-offset: 2px;
+  }
+
+  .ocean-zone :where(a[href], button, input, textarea, select, summary, [tabindex]):focus-visible,
+  [role="dialog"] :where(a[href], button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid #7ed4b8;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #e7ede8;
+}
+::-webkit-scrollbar-thumb {
+  background: #9fb3a8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1b5644;
 }
 
 /* =========================================================
-   GPU-Composited Ambient Animations (Zero Main-Thread Jank)
+   GPU-Composited Ambient Animations (Pausable & Reduced-Motion Safe)
    ========================================================= */
 
 @keyframes cloud-drift-ltr {
@@ -119,8 +158,8 @@ body {
 
 @keyframes bubble-rise {
   0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  12% { opacity: 0.65; }
-  85% { opacity: 0.55; }
+  12% { opacity: 0.55; }
+  85% { opacity: 0.45; }
   100% { transform: translate3d(8px, -1100px, 0); opacity: 0; }
 }
 
@@ -178,6 +217,21 @@ body {
 .anim-bubble-rise {
   animation: bubble-rise var(--bubble-duration, 16s) linear infinite;
   will-change: transform, opacity;
+}
+
+/* User-triggered pause control (R-39: animations > 5s) */
+html[data-motion="paused"] .anim-cloud-ltr,
+html[data-motion="paused"] .anim-cloud-rtl,
+html[data-motion="paused"] .anim-branch-sway,
+html[data-motion="paused"] .anim-perched-breathe,
+html[data-motion="paused"] .anim-perched-head,
+html[data-motion="paused"] .anim-perched-tail,
+html[data-motion="paused"] .anim-fish-tail,
+html[data-motion="paused"] .anim-fish-ltr,
+html[data-motion="paused"] .anim-fish-rtl,
+html[data-motion="paused"] .anim-manta-wing,
+html[data-motion="paused"] .anim-bubble-rise {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
