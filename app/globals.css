@@ -251,3 +251,22 @@ html[data-motion="paused"] .anim-bubble-rise {
     animation: none !important;
   }
 }
+
+@media print {
+  header,
+  .anim-cloud-ltr,
+  .anim-cloud-rtl,
+  .anim-branch-sway,
+  .anim-fish-ltr,
+  .anim-fish-rtl,
+  .anim-manta-wing,
+  .anim-bubble-rise {
+    display: none !important;
+  }
+
+  body,
+  .ocean-zone {
+    background: #ffffff !important;
+    color: #102330 !important;
+  }
+}

@@ -30,6 +30,16 @@ export default function Hero() {
             </Link>
 
             <a
+              href="/Portofolio_Rakha_Dzaky_Firdaus.pdf"
+              download="Portofolio_Rakha_Dzaky_Firdaus.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#145374] bg-white px-5 py-2.5 text-sm font-semibold text-[#145374] transition-colors hover:bg-[#e5eef4] active:bg-[#d7e5ee]"
+            >
+              Unduh Portofolio (PDF)
+            </a>
+
+            <a
               href="/CV_Rakha_Dzaky_Firdaus.pdf"
               download="CV_Rakha_Dzaky_Firdaus.pdf"
               target="_blank"
